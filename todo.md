@@ -11,10 +11,10 @@ Put this file at the root of your Git repo so the whole team can follow progress
 
 ## Phase 0 — Setup & design (week 1)
 
-- [ ] Create the GitHub repo and add every team member
-- [ ] Create the Java project (Java 17+), base package `ma.wasla`
-- [ ] Add JUnit 5 to the project
-- [ ] Create all packages (see structure at the bottom)
+- [X] Create the GitHub repo and add every team member
+- [X] Create the Java project (Java 17+), base package `ma.wasla`
+- [X] Add JUnit 5 to the project
+- [X] Create all packages (see structure at the bottom)
 - [ ] Draw the use case diagram
 - [ ] Draw the UML class diagram
 - [ ] Draw the state diagram of `Commande`
