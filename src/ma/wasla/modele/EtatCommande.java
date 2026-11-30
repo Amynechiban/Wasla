@@ -1,4 +1,4 @@
 package ma.wasla.modele;
 
-public class EtatCommande {
+public enum EtatCommande {
 }

@@ -1,4 +1,4 @@
 package ma.wasla.modele.vehicules;
 
-public class Vehicule {
+public abstract class Vehicule {
 }
