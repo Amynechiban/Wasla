@@ -9,59 +9,59 @@ Each step has the same number in [guide-v2.md](guide-v2.md), which explains how 
 
 ## Step 0: Before coding
 - [x] Create the packages and the empty classes
-- [ ] Check the grading requirements with the teacher (are generics, files or certain patterns mandatory?)
-- [ ] Draw the use case, class and state diagrams
-- [ ] Get the UML validated
-- [ ] Write a team member's name next to each step
+- [X] Check the grading requirements with the teacher (are generics, files or certain patterns mandatory?)
+- [X] Draw the use case, class and state diagrams
+- [X] Get the UML validated
+- [X] Write a team member's name next to each step
 
 ## Step 1: Interfaces and base types
-- [ ] `Position`: record with `x` and `y` (km), `distanceVers(Position)`
-- [ ] `Identifiable`: `getId()`
-- [ ] `Notifiable`: `notifier(String)`
-- [ ] `Localisable`: `getPosition()`, default method `distanceVers(Localisable)`
-- [ ] `EtatCommande`: 5 values and `peutPasserA(EtatCommande)`
+- [X] `Position`: record with `x` and `y` (km), `distanceVers(Position)`
+- [X] `Identifiable`: `getId()`
+- [X] `Notifiable`: `notifier(String)`
+- [x] `Localisable`: `getPosition()`, default method `distanceVers(Localisable)`
+- [x] `EtatCommande`: 5 values and `peutPasserA(EtatCommande)`
 
 ## Step 2: Exceptions
-- [ ] `WaslaException`: change `RuntimeException` to `Exception`
-- [ ] `TransitionEtatInvalideException(EtatCommande actuel, EtatCommande demande)`
-- [ ] `LivreurIndisponibleException(String idCommande)`
-- [ ] `RestaurantDifferentException(String attendu, String recu)`
+- [x] `WaslaException`: change `RuntimeException` to `Exception`
+- [x] `TransitionEtatInvalideException(EtatCommande actuel, EtatCommande demande)`
+- [x] `LivreurIndisponibleException(String idCommande)`
+- [x] `RestaurantDifferentException(String attendu, String recu)`
 
 ## Step 3: Vehicles
-- [ ] `Vehicule`: abstract `getCapacite()` and `getVitesseMoyenne()`, concrete `tempsTrajetMinutes(double)`
-- [ ] `Velo`: 5 kg, 15 km/h
-- [ ] `Scooter`: 15 kg, 35 km/h
-- [ ] `Voiture`: 50 kg, 40 km/h
+- [x] `Vehicule`: abstract `getCapacite()` and `getVitesseMoyenne()`, concrete `tempsTrajetMinutes(double)`
+- [x] `Velo`: 5 kg, 15 km/h
+- [x] `Scooter`: 15 kg, 35 km/h
+- [x] `Voiture`: 50 kg, 40 km/h
 
-## Step 4: Users
+## Step 4: Users(@Amynechiban)
 - [ ] `Utilisateur`: private `id` and `nom`, abstract `getRole()`, `notifier()`, `toString()`
 - [ ] `Client`: adds `position`
 - [ ] `Restaurateur`: only overrides `getRole()`
 - [ ] `Livreur`: adds `vehicule`, `position`, `disponible`, `gains`
 - [ ] `Livreur`: `peutTransporter()`, `commencerLivraison()`, `terminerLivraison()`
 
-## Step 5: Restaurant, dishes and basket
-- [ ] `Restaurant`: fields, `ajouterPlat()`, `getMenu()` sorted by price
-- [ ] `Plat`: fields, two constructors (overloading)
-- [ ] `Plat`: `compareTo()`, `equals()`, `hashCode()`
-- [ ] `Panier`: private `Map<Plat, Integer>`, two `ajouter()` methods (overloading)
+## Step 5: Restaurant, dishes and basket(@salahEddine)
+- [x] `Restaurant`: fields, `ajouterPlat()`, `getMenu()` sorted by price
+- [x] `Plat`: fields, two constructors (overloading)
+- [x] `Plat`: `compareTo()`, `equals()`, `hashCode()`
+- [x] `Panier`: private `Map<Plat, Integer>`, two `ajouter()` methods (overloading)
 - [ ] `Panier`: reject quantity <= 0 and dishes from another restaurant
 - [ ] `Panier`: `retirer()`, `estVide()`, `total()`, `poidsTotal()`, `getRestaurant()`
 - [ ] `Panier`: `getLignes()` (read-only) and `copie()`
 - [ ] Write `PanierTest`
 
-## Step 6: Pricing
+## Step 6: Pricing(@Amynechiban)
 - [ ] `StrategieTarification`: `calculerFrais(double distanceKm)`
 - [ ] `TarifStandard`: 10 MAD + 2 MAD/km
 - [ ] `TarifMeteoPluie`: standard + 8 MAD
 - [ ] Write `TarificationTest`
 
 ## Step 7: Order
-- [ ] `Commande`: fields and constructor (rejects an empty basket)
-- [ ] `changerEtat()`: private, checks the transition, then notifies
-- [ ] `accepter()`, `annuler()`, `demarrerLivraison(Livreur)`, `livrer()`
-- [ ] `calculerFrais()`, `calculerTotal()`, getters, `toString()`
-- [ ] Write `EtatCommandeTest`
+- [x] `Commande`: fields and constructor (rejects an empty basket)
+- [x] `changerEtat()`: private, checks the transition, then notifies
+- [x] `accepter()`, `annuler()`, `demarrerLivraison(Livreur)`, `livrer()`
+- [x] `calculerFrais()`, `calculerTotal()`, getters, `toString()`
+- [x] Write `EtatCommandeTest`
 
 ## Step 8: Platform
 - [ ] `PlateformeWasla`: four private lists and `tarifActif`

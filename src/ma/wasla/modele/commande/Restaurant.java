@@ -1,7 +1,7 @@
 package ma.wasla.modele.commande;
 
 import java.util.List;
-import javax.swing.text.Position;
+import ma.wasla.modele.Position;
 
 import ma.wasla.exceptions.PlatIntrouvableException;
 import ma.wasla.interfaces.Identifiable;
@@ -30,12 +30,16 @@ public class Restaurant implements  Localisable, Identifiable {
     public void ajouterPlat(Plat p){
         menu.add(p);
     }
+    @Override
     public int getId(){
         return this.id;
     }
-    public Position gePosition(){
+
+    @Override
+    public Position getPosition(){
         return this.position;
     }
+
     public void supprimerPlat(Plat p){
         menu.remove(p);
     }
