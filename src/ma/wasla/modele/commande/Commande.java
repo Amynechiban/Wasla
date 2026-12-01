@@ -10,7 +10,7 @@ import ma.wasla.tarifications.StrategieTarification;
 public class Commande implements Identifiable { 
     static int compteur=0;
     int id;
-    Panier panier
+    Panier panier;
     Utilisateur utilisateur;
     double distance;
     StrategieTarification tarif;
