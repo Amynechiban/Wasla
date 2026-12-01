@@ -25,9 +25,9 @@ Put this file at the root of your Git repo so the whole team can follow progress
 
 ## Phase 1 — Interfaces (`ma.wasla.interfaces`)
 
-- [ ] 🔌 `Identifiable` — `String getId()`
-- [ ] 🔌 `Notifiable` — `void notifier(String message)`
-- [ ] 🔌 `Localisable` — `Position getPosition()` + `default double distanceVers(Localisable autre)`
+- [X] 🔌 `Identifiable` — `String getId()`
+- [X] 🔌 `Notifiable` — `void notifier(String message)`
+- [X] 🔌 `Localisable` — `Position getPosition()` + `default double distanceVers(Localisable autre)`
 
 ---
 
