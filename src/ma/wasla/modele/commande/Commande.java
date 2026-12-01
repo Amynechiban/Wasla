@@ -33,16 +33,14 @@ public class Commande implements Identifiable {
         return id;
     }
 
-    public void changeretat(EtatCommande e) throws  TransitionEtatInvalideException{
+    public void changerEtat(EtatCommande e) throws  TransitionEtatInvalideException{
         if(etat.peutPasserA(e)){
             etat = e;
         }
-        else{throw new TransitionEtatInvalideException(e);}
+        else{throw new TransitionEtatInvalideException(e.toString());}
     }
     public void annuler(){
-        if(etat == EtatCommande.CREE){
-            etat = EtatCommande.ANNULEE;
-        }
+        this.changerEtat(EtatCommande.ANNULEE);
     }
     
 }
