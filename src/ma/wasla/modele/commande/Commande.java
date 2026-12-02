@@ -1,5 +1,6 @@
 package ma.wasla.modele.commande;
 
+import ma.wasla.exceptions.DonneesInvalide;
 import ma.wasla.exceptions.TransitionEtatInvalideException;
 import ma.wasla.interfaces.Identifiable;
 import ma.wasla.modele.EtatCommande;
@@ -16,17 +17,28 @@ public class Commande implements Identifiable {
     StrategieTarification tarif;
     Livreur livreur;
     EtatCommande etat;
+    Panier panierCopie;
 
 
-    public Commande(Panier panier, Utilisateur utilisateur, double distance, EtatCommande etat, StrategieTarification tarif, Livreur livreur){
-        this.id = compteur;
-        Commande.compteur++;
-        this.panier = panier;
-        this.utilisateur = utilisateur;
-        this.distance = distance;
-        this.etat = etat;
-        this.tarif = tarif;
-        this.livreur = livreur;
+    public Commande(Panier panier,
+                    Utilisateur utilisateur,
+                    double distance,
+                    EtatCommande etat,
+                    StrategieTarification tarif,
+                    Livreur livreur
+    ) throws DonneesInvalide {
+        if(panier == null ) throw new DonneesInvalide();
+        else{
+            this.id = compteur;
+            Commande.compteur++;
+            this.panier = panier;
+            this.utilisateur = utilisateur;
+            this.distance = distance;
+            this.etat = etat;
+            this.tarif = tarif;
+            this.livreur = livreur;
+            this.panierCopie = panier;
+        }
     }
     @Override
     public int getId(){
