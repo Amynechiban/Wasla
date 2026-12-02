@@ -34,11 +34,11 @@ Each step has the same number in [guide-v2.md](guide-v2.md), which explains how 
 - [x] `Voiture`: 50 kg, 40 km/h
 
 ## Step 4: Users(@Amynechiban)
-- [ ] `Utilisateur`: private `id` and `nom`, abstract `getRole()`, `notifier()`, `toString()`
-- [ ] `Client`: adds `position`
-- [ ] `Restaurateur`: only overrides `getRole()`
-- [ ] `Livreur`: adds `vehicule`, `position`, `disponible`, `gains`
-- [ ] `Livreur`: `peutTransporter()`, `commencerLivraison()`, `terminerLivraison()`
+- [X] `Utilisateur`: private `id` and `nom`, abstract `getRole()`, `notifier()`, `toString()`
+- [x] `Client`: adds `position`
+- [x] `Restaurateur`: only overrides `getRole()`
+- [x] `Livreur`: adds `vehicule`, `position`, `disponible`, `gains`
+- [x] `Livreur`: `peutTransporter()`, `commencerLivraison()`, `terminerLivraison()`
 
 ## Step 5: Restaurant, dishes and basket(@salahEddine)
 - [x] `Restaurant`: fields, `ajouterPlat()`, `getMenu()` sorted by price
@@ -51,10 +51,10 @@ Each step has the same number in [guide-v2.md](guide-v2.md), which explains how 
 - [ ] Write `PanierTest`
 
 ## Step 6: Pricing(@Amynechiban)
-- [ ] `StrategieTarification`: `calculerFrais(double distanceKm)`
-- [ ] `TarifStandard`: 10 MAD + 2 MAD/km
-- [ ] `TarifMeteoPluie`: standard + 8 MAD
-- [ ] Write `TarificationTest`
+- [x] `StrategieTarification`: `calculerFrais(double distanceKm)`
+- [x] `TarifStandard`: 10 MAD + 2 MAD/km
+- [x] `TarifMeteoPluie`: standard + 8 MAD
+- [x] Write `TarificationTest`
 
 ## Step 7: Order
 - [x] `Commande`: fields and constructor (rejects an empty basket)

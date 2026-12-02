@@ -1,4 +1,45 @@
 package ma.wasla.modele.utilisateurs;
 
-public class Livreur {
+import ma.wasla.interfaces.Localisable;
+import ma.wasla.modele.Position;
+import ma.wasla.modele.vehicules.Vehicule;
+
+public class Livreur extends Utilisateur implements Localisable {
+    Vehicule vehicule;
+    Position position;
+    boolean disponible = true;
+    double gains = 0;
+
+    Livreur(int id, String nom, Vehicule v, Position p){
+        super(id,nom);
+        this.vehicule = v;
+        this.position = p;
+
+    }
+    @Override
+    public String getRole(){
+        return "Livreur";
+    }
+
+    @Override
+    public Position getPosition(){
+        return this.position;
+    }
+
+    public boolean peutTransporter(double poids){
+        double capacite = this.vehicule.getCapacite();
+        if (poids <= capacite && disponible) return true;
+        return false;
+    }
+    public void commencerLivraison(){
+        this.disponible = false;
+    }
+
+    public void terminerLivraison(Position arrivee, double gain){
+        this.gains += gain;
+        this.disponible = true;
+        this.position = arrivee;
+
+    }
+
 }
