@@ -19,10 +19,7 @@ public class Commande implements Identifiable {
     Panier panierCopie;
 
 
-    public Commande(Panier panier,
-                    Client client,
-                    StrategieTarification tarif
-    ) throws DonneesInvalide {
+    public Commande(Panier panier, Client client, StrategieTarification tarif) throws DonneesInvalide {
         if(panier == null ) throw new DonneesInvalide();
         else{
             this.id = compteur;

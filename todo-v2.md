@@ -45,10 +45,10 @@ Each step has the same number in [guide-v2.md](guide-v2.md), which explains how 
 - [x] `Plat`: fields, two constructors (overloading)
 - [x] `Plat`: `compareTo()`, `equals()`, `hashCode()`
 - [x] `Panier`: private `Map<Plat, Integer>`, two `ajouter()` methods (overloading)
-- [ ] `Panier`: reject quantity <= 0 and dishes from another restaurant
-- [ ] `Panier`: `retirer()`, `estVide()`, `total()`, `poidsTotal()`, `getRestaurant()`
-- [ ] `Panier`: `getLignes()` (read-only) and `copie()`
-- [ ] Write `PanierTest`
+- [x] `Panier`: reject quantity <= 0 and dishes from another restaurant
+- [x] `Panier`: `retirer()`, `estVide()`, `total()`, `poidsTotal()`, `getRestaurant()`
+- [x] `Panier`: `getLignes()` (read-only) and `copie()`
+- [] Write `PanierTest`
 
 ## Step 6: Pricing(@Amynechiban)
 - [x] `StrategieTarification`: `calculerFrais(double distanceKm)`

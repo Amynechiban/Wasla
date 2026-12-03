@@ -41,5 +41,4 @@ public class Livreur extends Utilisateur implements Localisable {
         this.position = arrivee;
 
     }
-
 }
