@@ -14,7 +14,7 @@ public class Commande implements Identifiable {
     Panier panier;
     Client client;
     StrategieTarification tarif;
-    Livreur livreur;
+    Livreur livreur = null;
     EtatCommande etat = EtatCommande.CREE;
     Panier panierCopie;
 
@@ -44,5 +44,37 @@ public class Commande implements Identifiable {
     public void annuler(){
         this.changerEtat(EtatCommande.ANNULEE);
     }
-    
+    public void acceppter(){
+        this.changerEtat(EtatCommande.CREE);
+    }
+    public void demarrerLivraison(Livreur livreur){
+            this.changerEtat(EtatCommande.EN_LIVRAISON);
+            this.livreur = livreur;
+            this.livreur.commencerLivraison();
+            
+        }
+    public double calculerFrais(){
+        double distance = this.panier.getRestaurant().getPosition().distanceVers(this.client.getPosition());
+        return tarif.calculerFrais(distance);
+        
+    }
+    public void livrer(){
+        this.changerEtat(EtatCommande.LIVREE);
+        double gain = calculerFrais();
+        this.livreur.terminerLivraison(this.client.getPosition(), gain);
+    }
+    public double calculerTotal(){
+        return this.panier.total()+calculerFrais();
+    }
+    public double getPoids(){
+        return this.panier.poidsTotal();
+    }
+    public Restaurant gRestaurant(){
+        return this.panier.getRestaurant();
+    }
+    @Override
+    public String toString(){
+        return ("Commande id: "+ this.id +" ,+"+this.client.toString()+" , etat: "+this.etat+" ,prix de commande: "+this.calculerFrais()+" ,Total: "+this.calculerTotal());
+    }
+
 }
