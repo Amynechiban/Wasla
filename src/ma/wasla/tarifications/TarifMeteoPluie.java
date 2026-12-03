@@ -1,7 +1,6 @@
 package ma.wasla.tarifications;
 
 
-    
 public class TarifMeteoPluie implements StrategieTarification {
 
     @Override
