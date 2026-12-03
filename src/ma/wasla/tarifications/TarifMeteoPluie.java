@@ -8,3 +8,4 @@ public class TarifMeteoPluie implements StrategieTarification {
         return 18 + 2*distance;
 
 }
+}

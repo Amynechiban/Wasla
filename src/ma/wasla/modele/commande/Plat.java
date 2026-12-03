@@ -32,8 +32,7 @@ public class Plat implements  Comparable<Plat>{
             return -1;
         }
         if (this.prix == p.prix){
-            if(this.nom.equals(p.nom)) return 0;
-            return 1;
+            return this.nom.compareTo(p.nom);
         }
         else return 1;
     }
