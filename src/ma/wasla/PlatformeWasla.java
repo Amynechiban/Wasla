@@ -43,11 +43,30 @@ public class PlatformeWasla{
         this.trouverLivreur(commande);
     }
 
-    private void trouverLivreur(Commande commande){
+    private Livreur trouverLivreur(Commande commande) throws LivreurIndisponibleException{
+        List<Livreur> candidats = new ArrayList<>();
         for(Livreur livreur: livreurs){
-            if (livreur.peutTransporter(commande.))
+            if (livreur.peutTransporter(commande.panier.poidsTotal())){
+                candidats.add(livreur);
+            }
         }
+        Livreur lePlusProche = candidats.getFirst();
+        for (Livreur candidat: candidats){
+            if (candidat.getPosition().distanceVers(commande.getRestaurant().getPosition())
+                    < lePlusProche.getPosition().distanceVers(commande.getRestaurant().getPosition())
+            ){
+              lePlusProche = candidat;
+            }
+        }
+        if (candidats.isEmpty()) throw new LivreurIndisponibleException(String.valueOf(commande.getId()));
+        return lePlusProche;
+
     }
+    public void setTarifActif(StrategieTarification s){
+        this.tarifActif = s;
+    }
+
+
 
 
 

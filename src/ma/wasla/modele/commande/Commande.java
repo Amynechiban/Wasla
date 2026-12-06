@@ -11,7 +11,7 @@ import ma.wasla.tarifications.StrategieTarification;
 public class Commande implements Identifiable { 
     static int compteur=0;
     int id;
-    Panier panier;
+    public Panier panier;
     Client client;
     StrategieTarification tarif;
     Livreur livreur = null;
@@ -44,7 +44,7 @@ public class Commande implements Identifiable {
     public void annuler(){
         this.changerEtat(EtatCommande.ANNULEE);
     }
-    public void acceppter(){
+    public void accepter(){
         this.changerEtat(EtatCommande.CREE);
     }
     public void demarrerLivraison(Livreur livreur){
@@ -69,7 +69,7 @@ public class Commande implements Identifiable {
     public double getPoids(){
         return this.panier.poidsTotal();
     }
-    public Restaurant gRestaurant(){
+    public Restaurant getRestaurant(){
         return this.panier.getRestaurant();
     }
     @Override
