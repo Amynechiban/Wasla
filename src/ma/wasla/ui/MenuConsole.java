@@ -16,11 +16,23 @@ public class MenuConsole {
 
     void main() throws IOException, ClassNotFoundException {
         PlatformeWasla app = read();
+        Scanner sc = new Scanner(System.in);
 
 
 
 
 
+
+
+    }
+
+    void menuClient(){
+        IO.println("""
+                1- Commander
+                2- Voir mes commande
+                3- Annuler commande
+                0- Quitter
+                """);
     }
 
     PlatformeWasla read() throws IOException, ClassNotFoundException {
