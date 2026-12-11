@@ -6,10 +6,10 @@ import ma.wasla.modele.vehicules.Vehicule;
 
 public class Livreur extends Utilisateur implements Localisable {
     private static final long serialVersionUID = 1L;
-    Vehicule vehicule;
-    Position position;
-    boolean disponible = true;
-    double gains = 0;
+    private Vehicule vehicule;
+    private Position position;
+    private boolean disponible = true;
+    private double gains = 0;
 
     public Livreur(String nom, Vehicule v, Position p){
         super(nom);

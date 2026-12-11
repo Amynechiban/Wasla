@@ -9,9 +9,9 @@ import java.io.Serializable;
 public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
     private static final long serialVersionUID = 1L;
 
-    static int counter;
-    int id;
-    String nom;
+    private static int counter;
+    private int id;
+    private String nom;
 
     public Utilisateur(String nom) throws DonneesInvalide {
         if (nom == null) throw new DonneesInvalide();
@@ -23,7 +23,7 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     }
     @Override
     public void notifier(String message){
-        System.out.printf("%s %s", this, message);
+        System.out.printf("%s %s%n", this, message);
     }
 
     public abstract String getRole();
@@ -32,6 +32,14 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     public int getId(){
         return this.id;
 
+    }
+    public String getNom(){
+        return nom;
+    }
+
+    // apres le chargement du fichier : le compteur static n'est pas sauvegarde
+    public static void reprendreCompteur(int id){
+        if (id > counter) counter = id;
     }
     @Override
     public String toString(){

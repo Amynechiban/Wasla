@@ -6,7 +6,7 @@ public class Scooter extends Vehicule {
     public double getCapacite(){
         return 15;
     }
-    public double getVitessMoyenne(){
+    public double getVitesseMoyenne(){
         return 35;
     }
 }

@@ -6,7 +6,7 @@ public class Voiture extends Vehicule {
     public double getCapacite(){
         return 50;
     }
-    public double getVitessMoyenne(){
+    public double getVitesseMoyenne(){
         return 40;
     }
 }

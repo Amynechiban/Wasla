@@ -1,41 +1,33 @@
 package ma.wasla.ui;
 
-import ma.wasla.PlatformeWasla;
 import ma.wasla.exceptions.WaslaException;
-import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Commande;
+import ma.wasla.modele.commande.Panier;
 import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
-import ma.wasla.modele.utilisateurs.Restaurateur;
-import ma.wasla.modele.vehicules.Scooter;
-import ma.wasla.tarifications.StrategieTarification;
+import ma.wasla.service.PlateformeWasla;
 
-import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
 public class MenuConsole {
+    private final Scanner sc = new Scanner(System.in);
 
-    void main() throws IOException, ClassNotFoundException {
-        PlatformeWasla app = read();
-
-        Client client = app.clients.getFirst();
-        Restaurant restaurant = app.restaurants.getFirst();
-        Livreur livreur = app.livreurs.getFirst();
-
-        String role = "";
-        IO.println(client);
-        IO.println(restaurant);
-        if (role.equals("Client")){
-            //sessionClient(client);
+    void listPlat(Restaurant restaurant){
+        for (int i = 0; i < restaurant.getMenu().size(); i++){
+            System.out.printf("%d- %s%n",i+1,restaurant.getMenu().get(i));
         }
-
+        System.out.println("0- Quitter");
     }
-    void listPlat(){
 
+    void listRestaurant(PlateformeWasla app){
+        for (int i = 0; i < app.getRestaurants().size(); i++){
+            System.out.printf("%d- %s%n",i+1,app.getRestaurants().get(i));
+        }
+        System.out.println("0- Quitter");
     }
 
     void menuClient(){
@@ -44,62 +36,189 @@ public class MenuConsole {
                 2- Voir mes commande
                 3- Annuler commande
                 0- Quitter
+                0- Quitter
                 """);
     }
-    void sessionClient(Client client){
-        Scanner sc = new Scanner(System.in);
+    void menuRestaurant(){
+        IO.print("""
+                1- Voir mes plats
+                2-Voir mes commandes
+                3- Accepter une commandes
+                4-Marquer une commande prête
+                5-Ajouteur un plat
+                0-Quitter
+                """);
+        IO.print(":");
+    }
+    void menuLivreur(){
+        IO.print("""
+                1-Voir la commande en cours de livraison
+                2-Voir les commandes prêtes
+                3-Choisir une commande à livrer
+                2-Marquer livrée
+                3-Voir mes gains
+                """);
+            IO.println(":");
+    }
+
+    List<Commande> commandesDe(Client client, PlateformeWasla app){
+        List<Commande> resultat = new ArrayList<>();
+        for (Commande cmd: app.getCommandes()){
+            if (cmd.getClient().getId() == client.getId()){
+                resultat.add(cmd);
+            }
+        }
+        return resultat;
+    }
+
+    void listCommande(List<Commande> commandes){
+        for (Commande cmd: commandes){
+            String s = "";
+            for (Plat plat:cmd.getPanier().getLignes().keySet()){
+                s += String.format("plat: %s quantite: %d, ", plat.getNom(),cmd.getPanier().getLignes().get(plat));
+            }
+            System.out.printf("id:%d contenu:%s%n", cmd.getId(), s);
+
+        }
+    }
+
+    public void sessionClient(Client client, PlateformeWasla app){
         int choix;
         do {
             menuClient();
-            choix = sc.nextInt();
-            switch (choix){
-                case 1:
-
-                case 2:
-                case 3:
+            choix = lireEntier(0, 3);
+            try {
+                switch (choix){
+                    case 1:
+                        listRestaurant(app);
+                        int numRestaurant = lireEntier(0, app.getRestaurants().size());
+                        if (numRestaurant == 0) break;
+                        Restaurant restaurant = app.getRestaurants().get(numRestaurant - 1);
+                        listPlat(restaurant);
+                        int numPlat = lireEntier(0, restaurant.getMenu().size());
+                        if (numPlat == 0) break;
+                        Panier panier = new Panier();
+                        panier.ajouter(restaurant.getMenu().get(numPlat - 1));
+                        app.creerCommande(client,panier);
+                        IO.println("Order created successfully");
+                        break;
+                    case 2:
+                        listCommande(commandesDe(client, app));
+                        break;
+                    case 3:
+                        List<Commande> mesCommandes = commandesDe(client, app);
+                        if (mesCommandes.isEmpty()){
+                            IO.println("Commande non trouvee");
+                            break;
+                        }
+                        for (int i = 0; i < mesCommandes.size(); i++){
+                            System.out.printf("%d- %s%n", i+1, mesCommandes.get(i));
+                        }
+                        System.out.println("0- Quitter");
+                        int numCommande = lireEntier(0, mesCommandes.size());
+                        if (numCommande == 0) break;
+                        mesCommandes.get(numCommande - 1).annuler();
+                        IO.println("Commande annulee");
+                        break;
+                }
+            } catch (WaslaException e){
+                IO.println("Erreur : " + e.getMessage());
             }
 
 
         }while(choix != 0);
     }
 
-    PlatformeWasla read() throws IOException, ClassNotFoundException {
-        File file = new File("wasla.saae");
-        ObjectInputStream in = new ObjectInputStream(new FileInputStream(file));
+    public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
+        Scanner sc = new Scanner(System.in);
+        int choix;
+        do {
+            menuRestaurant();
+            choix = sc.nextInt();
+            switch (choix){
+                case 1:
+                    for (Plat plat : restaurant.getMenu()){
+                        System.out.println(plat.toString());
+                    }
+                    break;
+                case 2:
+                    for (Commande commande : app.getCommandes()){
+                        System.out.println(commande.toString());
+                    }
+                    break;
+                case 3:
+                    Scanner sc2 = new Scanner(System.in);
+                    int idCommandeAccepte = sc2.nextInt();
+                    
+                    for (Commande commande : app.getCommandes()){
+                        if (idCommandeAccepte == commande.getId()){
+                            commande.accepter();
+                        }
+                    }
+                    System.out.println("Commande accepté");
+                    break;
+                case 4: 
+                    Scanner sc3 = new Scanner(System.in);
+                    int idCommandePret = sc3.nextInt();
+                    for (Commande commande : app.getCommandes()){
+                        if (idCommandePret == commande.getId()){
+                            app.marquerPrete(commande);
+                        }
+                    }
+                    System.out.println("Commande prête");
+                    break;
+                case 5:
+                    Scanner sc4 = new Scanner(System.in);
+                    String nomplat = sc4.nextLine();
+                    Scanner sc5 = new Scanner(System.in);
+                    int prixplat = sc5.nextInt();
+                    Plat plat = new Plat(prixplat, nomplat, restaurant);
+                    restaurant.ajouterPlat(plat);
 
-        PlatformeWasla app = (PlatformeWasla) in.readObject();
-        in.close();
+                    System.out.println("Plat ajouté");
+            }
 
-        return app;
+
+        }while(choix != 0);
+    }
+    public void sessionLivreur(Livreur livreur,PlateformeWasla app){
+        Scanner sc = new Scanner(System.in);
+        int choix ;
+        do {
+            menuLivreur();
+            choix = sc.nextInt();
+            switch (choix){
+                case 1:
+                    List<Commande> commandes = app.getCommandes();
+                    for (Commande commande : commandes){
+                        if(commande.getLivreur() == livreur){
+                            IO.println(livreur);
+                        }
+                    }
+                    break;
+                case 2:
+                    // A TERMINER (ne compilait pas, mis en commentaire pendant la fusion) :
+                    // for (Restaurant restaurant: app.restaurants){
+                    //     for (Commande commande: restaurant.commandes ){
+                    //         if(commande.eta)
+                    //     }
+                    // }
+                
+
+            }
+
+        }while(choix != 0);
     }
 
-    void write() throws IOException, ClassNotFoundException{
-        Client client = new Client("Salah Eddine", new Position(0,0));
-        Livreur livreur = new Livreur("Livreur1", new Scooter(), new Position(100,-300));
-        Restaurateur restaurateur = new Restaurateur("Restaurateur1");
-
-        Restaurant restaurant = new Restaurant(new Position(500,-700), restaurateur);
-        Plat plat = new Plat(25,"Pizza", restaurant);
-
-        restaurant.addPlat(plat);
-
-
-        List<Client> clients = new ArrayList<>();
-        List<Restaurant> restaurants= new ArrayList<>();
-        List<Livreur> livreurs = new ArrayList<>();
-
-        clients.add(client);
-        livreurs.add(livreur);
-        restaurants.add(restaurant);
-
-        PlatformeWasla app = new PlatformeWasla(clients,restaurants,livreurs);
-
-        File file = new File("wasla.saae");
-        ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file));
-        out.writeObject(app);
-        out.close();
+    private int lireEntier(int min, int max){
+        while (true){
+            try {
+                int n = Integer.parseInt(sc.nextLine().trim());
+                if (n >= min && n <= max) return n;
+            } catch (NumberFormatException e){
+            }
+            IO.println("Entrez un nombre entre " + min + " et " + max);
+        }
     }
-
-
 
 }
