@@ -6,8 +6,9 @@ import ma.wasla.modele.Position;
 public class Client extends Utilisateur implements Localisable {
     Position position;
 
-    public Client(int id, String nom, Position p){
-        super(id,nom);
+
+    public Client(String nom, Position p){
+        super(nom);
         this.position = p;
     }
 

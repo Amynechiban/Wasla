@@ -7,13 +7,14 @@ import ma.wasla.interfaces.Notifiable;
 import java.io.Serializable;
 
 public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
+    static int counter;
     int id;
     String nom;
 
-    public Utilisateur(int id, String nom) throws DonneesInvalide {
-        if (id < 0 || nom == null) throw new DonneesInvalide();
+    public Utilisateur(String nom) throws DonneesInvalide {
+        if (nom == null) throw new DonneesInvalide();
         else {
-            this.id = id;
+            this.id = ++counter;
             this.nom = nom;
         }
 

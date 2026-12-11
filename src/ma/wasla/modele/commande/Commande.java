@@ -8,7 +8,9 @@ import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.tarifications.StrategieTarification;
 
-public class Commande implements Identifiable { 
+import java.io.Serializable;
+
+public class Commande implements Identifiable, Serializable {
     static int compteur=0;
     int id;
     public Panier panier;

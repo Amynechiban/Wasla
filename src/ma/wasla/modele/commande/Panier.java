@@ -2,10 +2,11 @@ package ma.wasla.modele.commande;
 
 import ma.wasla.exceptions.DonneesInvalide;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
-public class Panier {
+public class Panier implements Serializable {
     private final Map<Plat, Integer> plat_quant = new HashMap<>();
 
     public void ajouter(Plat plat, int quantite){

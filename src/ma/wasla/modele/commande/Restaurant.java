@@ -1,22 +1,38 @@
 package ma.wasla.modele.commande;
 
+import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import ma.wasla.modele.Position;
 
 import ma.wasla.exceptions.PlatIntrouvableException;
 import ma.wasla.interfaces.Identifiable;
 import ma.wasla.interfaces.Localisable;
+import ma.wasla.modele.utilisateurs.Restaurateur;
 
-public class Restaurant implements  Localisable, Identifiable {
-    List<Plat> menu;
+public class Restaurant implements  Localisable, Identifiable, Serializable {
+    List<Plat> menu = new ArrayList<>();
     int id;
     Position position;
+    String nom;
+    Restaurateur owner;
     static int compteur=0;
-    public Restaurant(Position position, List<Plat> menu){
+    public Restaurant(Position position, List<Plat> menu, Restaurateur owner){
         this.id = compteur;
+        this.owner = owner;
         compteur++;
         this.position = position;
         this.menu = menu;
+    }
+
+    public void addPlat(Plat plat){
+        menu.add(plat);
+    }
+    public Restaurant(Position position,Restaurateur owner){
+        this.id = compteur;
+        this.owner = owner;
+        compteur++;
+        this.position = position;
     }
     int tempsPreparationMin;
     public Plat trouverPlat(String nom) throws PlatIntrouvableException{

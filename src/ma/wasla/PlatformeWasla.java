@@ -12,15 +12,26 @@ import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.tarifications.StrategieTarification;
 import ma.wasla.tarifications.TarifStandard;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlatformeWasla{
-    List<Client> clients = new ArrayList<>();
-    List<Restaurant> restaurants = new ArrayList<>();
-    List<Livreur> livreurs = new ArrayList<>();
-    List<Commande> commandes = new ArrayList<>();
-    StrategieTarification tarifActif = new TarifStandard();
+public class PlatformeWasla implements Serializable {
+    public List<Client> clients;
+    public List<Restaurant> restaurants;
+    public List<Livreur> livreurs;
+    public List<Commande> commandes;
+    public StrategieTarification tarifActif = new TarifStandard();
+
+    public PlatformeWasla(
+            List<Client> clients,
+            List<Restaurant> restaurants,
+            List<Livreur> livreurs
+    ){
+        this.clients = clients;
+        this.restaurants = restaurants;
+        this.livreurs = livreurs;
+    }
 
     public void ajouter(Client client){
         clients.add(client);

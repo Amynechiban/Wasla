@@ -10,8 +10,8 @@ public class Livreur extends Utilisateur implements Localisable {
     boolean disponible = true;
     double gains = 0;
 
-    Livreur(int id, String nom, Vehicule v, Position p){
-        super(id,nom);
+    public Livreur(String nom, Vehicule v, Position p){
+        super(nom);
         this.vehicule = v;
         this.position = p;
 

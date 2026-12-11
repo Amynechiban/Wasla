@@ -3,28 +3,29 @@ package ma.wasla.modele.commande;
 import ma.wasla.exceptions.DonneesInvalide;
 import ma.wasla.tarifications.StrategieTarification;
 
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Plat implements  Comparable<Plat>{
+public class Plat implements  Comparable<Plat>, Serializable {
 
     double prix;
     String nom;
     double poids;
     Restaurant restaurant;
 
-    Plat(double prix, String nom, double poids, Restaurant restaurant) throws DonneesInvalide {
+    public Plat(double prix, String nom, double poids, Restaurant restaurant) throws DonneesInvalide {
         if (!(prix > 0 && nom != null && poids > 0)){
             throw new DonneesInvalide();
         }else{
             this.poids = poids;
             this.prix = prix;
             this.nom = nom;
-            this.restaurant = restaurant;
         }
     }
-    Plat(double prix, String nom, Restaurant restaurant){
-        new Plat(prix,nom,0.5,restaurant);
+    public Plat(double prix, String nom, Restaurant restaurant){
+        new Plat(prix,nom,0.5, restaurant);
     }
+
 
     @Override 
     public int compareTo(Plat p){

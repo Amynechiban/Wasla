@@ -1,7 +1,9 @@
 package ma.wasla.tarifications;
 
 
-public class TarifMeteoPluie implements StrategieTarification {
+import java.io.Serializable;
+
+public class TarifMeteoPluie implements StrategieTarification, Serializable {
 
     @Override
     public double calculerFrais(double distance){
