@@ -11,6 +11,7 @@ import ma.wasla.tarifications.StrategieTarification;
 import java.io.Serializable;
 
 public class Commande implements Identifiable, Serializable {
+    private static final long serialVersionUID = 1L;
     static int compteur=0;
     int id;
     public Panier panier;

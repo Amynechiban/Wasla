@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.Objects;
 
 public class Plat implements  Comparable<Plat>, Serializable {
-
+    private static final long serialVersionUID = 1L;
     double prix;
     String nom;
     double poids;

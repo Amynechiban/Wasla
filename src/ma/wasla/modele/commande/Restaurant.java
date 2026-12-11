@@ -17,12 +17,17 @@ public class Restaurant implements  Localisable, Identifiable, Serializable {
     String nom;
     Restaurateur owner;
     static int compteur=0;
+    private static final long serialVersionUID = 1L;
     public Restaurant(Position position, List<Plat> menu, Restaurateur owner){
         this.id = compteur;
         this.owner = owner;
         compteur++;
         this.position = position;
         this.menu = menu;
+    }
+
+    public List<Plat> getMenu() {
+        return menu;
     }
 
     public void addPlat(Plat plat){

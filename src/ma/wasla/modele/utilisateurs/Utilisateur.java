@@ -7,6 +7,8 @@ import ma.wasla.interfaces.Notifiable;
 import java.io.Serializable;
 
 public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
+    private static final long serialVersionUID = 1L;
+
     static int counter;
     int id;
     String nom;

@@ -5,6 +5,7 @@ import ma.wasla.modele.Position;
 import ma.wasla.modele.vehicules.Vehicule;
 
 public class Livreur extends Utilisateur implements Localisable {
+    private static final long serialVersionUID = 1L;
     Vehicule vehicule;
     Position position;
     boolean disponible = true;

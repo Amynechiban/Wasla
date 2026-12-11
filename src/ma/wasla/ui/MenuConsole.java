@@ -27,13 +27,14 @@ public class MenuConsole {
         Livreur livreur = app.livreurs.getFirst();
 
         String role = "";
-
+        IO.println(client);
+        IO.println(restaurant);
         if (role.equals("Client")){
-            sessionClient(client);
+            //sessionClient(client);
         }
 
-
-
+    }
+    void listPlat(){
 
     }
 

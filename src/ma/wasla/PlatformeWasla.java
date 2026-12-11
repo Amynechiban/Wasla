@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PlatformeWasla implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     public List<Client> clients;
     public List<Restaurant> restaurants;
     public List<Livreur> livreurs;

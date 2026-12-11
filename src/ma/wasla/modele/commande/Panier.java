@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class Panier implements Serializable {
     private final Map<Plat, Integer> plat_quant = new HashMap<>();
-
+    private static final long serialVersionUID = 1L;
     public void ajouter(Plat plat, int quantite){
         if (plat_quant.containsKey(plat)){
             if (quantite <= 0){
