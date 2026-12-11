@@ -21,10 +21,16 @@ public class MenuConsole {
 
     void main() throws IOException, ClassNotFoundException {
         PlatformeWasla app = read();
-        Scanner sc = new Scanner(System.in);
 
+        Client client = app.clients.getFirst();
+        Restaurant restaurant = app.restaurants.getFirst();
+        Livreur livreur = app.livreurs.getFirst();
 
+        String role = "";
 
+        if (role.equals("Client")){
+            sessionClient(client);
+        }
 
 
 
@@ -38,6 +44,22 @@ public class MenuConsole {
                 3- Annuler commande
                 0- Quitter
                 """);
+    }
+    void sessionClient(Client client){
+        Scanner sc = new Scanner(System.in);
+        int choix;
+        do {
+            menuClient();
+            choix = sc.nextInt();
+            switch (choix){
+                case 1:
+
+                case 2:
+                case 3:
+            }
+
+
+        }while(choix != 0);
     }
 
     PlatformeWasla read() throws IOException, ClassNotFoundException {
