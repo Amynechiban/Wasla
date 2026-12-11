@@ -3,6 +3,7 @@ package ma.wasla.ui;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 import ma.wasla.PlatformeWasla;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Plat;
@@ -17,7 +18,7 @@ public class MenuConsole {
     void main() throws IOException, ClassNotFoundException {
         PlatformeWasla app = read();
         Scanner sc = new Scanner(System.in);
-
+        String role ="";
 
 
 
@@ -33,6 +34,13 @@ public class MenuConsole {
                 3- Annuler commande
                 0- Quitter
                 """);
+    }
+    void menuRestaurateur(){
+        IO.println("""
+                1- Voir mes commandes
+                2- Accepter une commandes
+                3-Marquer une commande prête
+                """;)
     }
 
     PlatformeWasla read() throws IOException, ClassNotFoundException {
@@ -72,6 +80,8 @@ public class MenuConsole {
         out.close();
         
     }
+
+    
 
     
 
