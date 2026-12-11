@@ -1,32 +1,27 @@
 package ma.wasla.ui;
 
+import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 import ma.wasla.PlatformeWasla;
-import ma.wasla.exceptions.WaslaException;
 import ma.wasla.modele.Position;
-import ma.wasla.modele.commande.Commande;
 import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.modele.utilisateurs.Restaurateur;
 import ma.wasla.modele.vehicules.Scooter;
-import ma.wasla.tarifications.StrategieTarification;
-
-import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
 
 public class MenuConsole {
 
     void main() throws IOException, ClassNotFoundException {
         PlatformeWasla app = read();
-
         Client client = app.clients.getFirst();
         Restaurant restaurant = app.restaurants.getFirst();
         Livreur livreur = app.livreurs.getFirst();
+        String role ="";
 
-        String role = "";
 
         if (role.equals("Client")){
             sessionClient(client);
@@ -45,6 +40,12 @@ public class MenuConsole {
                 0- Quitter
                 """);
     }
+    void menuRestaurateur(){
+        IO.println("""
+                1- Voir mes commandes
+                2- Accepter une commandes
+                3-Marquer une commande prête
+                """;)
     void sessionClient(Client client){
         Scanner sc = new Scanner(System.in);
         int choix;
@@ -97,7 +98,12 @@ public class MenuConsole {
         ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file));
         out.writeObject(app);
         out.close();
+        
     }
+
+    
+
+    
 
 
 
