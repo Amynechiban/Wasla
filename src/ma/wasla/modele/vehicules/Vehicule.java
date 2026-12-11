@@ -1,6 +1,8 @@
 package ma.wasla.modele.vehicules;
 
-public abstract class Vehicule {
+import java.io.Serializable;
+
+public abstract class Vehicule implements Serializable {
     
 
     public abstract double getCapacite();

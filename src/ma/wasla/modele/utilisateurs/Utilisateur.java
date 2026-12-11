@@ -4,7 +4,9 @@ import ma.wasla.exceptions.DonneesInvalide;
 import ma.wasla.interfaces.Identifiable;
 import ma.wasla.interfaces.Notifiable;
 
-public abstract class Utilisateur implements Identifiable, Notifiable {
+import java.io.Serializable;
+
+public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
     int id;
     String nom;
 
