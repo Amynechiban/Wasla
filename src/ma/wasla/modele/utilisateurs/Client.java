@@ -4,8 +4,8 @@ import ma.wasla.interfaces.Localisable;
 import ma.wasla.modele.Position;
 
 public class Client extends Utilisateur implements Localisable {
-    Position position;
-
+    private Position position;
+    private static final long serialVersionUID = 1L;
 
     public Client(String nom, Position p){
         super(nom);

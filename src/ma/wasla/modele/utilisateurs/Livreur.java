@@ -5,10 +5,11 @@ import ma.wasla.modele.Position;
 import ma.wasla.modele.vehicules.Vehicule;
 
 public class Livreur extends Utilisateur implements Localisable {
-    Vehicule vehicule;
-    Position position;
-    boolean disponible = true;
-    double gains = 0;
+    private static final long serialVersionUID = 1L;
+    private Vehicule vehicule;
+    private Position position;
+    private boolean disponible = true;
+    private double gains = 0;
 
     public Livreur(String nom, Vehicule v, Position p){
         super(nom);
@@ -40,5 +41,8 @@ public class Livreur extends Utilisateur implements Localisable {
         this.disponible = true;
         this.position = arrivee;
 
+    }
+    public double getGain(){
+        return this.gains;
     }
 }
