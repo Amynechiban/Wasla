@@ -20,7 +20,25 @@ import java.util.Scanner;
 public class MenuConsole {
 
     void main() throws IOException, ClassNotFoundException {
-        /*
+        PlatformeWasla app = read();
+
+
+
+
+
+    }
+
+    PlatformeWasla read() throws IOException, ClassNotFoundException {
+        File file = new File("wasla.saae");
+        ObjectInputStream in = new ObjectInputStream(new FileInputStream(file));
+
+        PlatformeWasla app = (PlatformeWasla) in.readObject();
+        in.close();
+
+        return app;
+    }
+
+    void write() throws IOException, ClassNotFoundException{
         Client client = new Client("Salah Eddine", new Position(0,0));
         Livreur livreur = new Livreur("Livreur1", new Scooter(), new Position(100,-300));
         Restaurateur restaurateur = new Restaurateur("Restaurateur1");
@@ -44,18 +62,7 @@ public class MenuConsole {
         File file = new File("wasla.saae");
         ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(file));
         out.writeObject(app);
-        out.close();*/
-
-        File file = new File("wasla.saae");
-        ObjectInputStream in = new ObjectInputStream(new FileInputStream(file));
-
-        PlatformeWasla app = (PlatformeWasla) in.readObject();
-        in.close();
-
-        IO.println(app.clients.toString());
-
-
-
+        out.close();
     }
 
 
