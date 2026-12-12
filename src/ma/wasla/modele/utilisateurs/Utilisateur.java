@@ -23,7 +23,7 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     }
     @Override
     public void notifier(String message){
-        System.out.printf("%s %s%n", this, message);
+        System.out.printf("  >> [%s] %s : %s%n", getRole(), this.nom, message);
     }
 
     public abstract String getRole();
@@ -41,8 +41,9 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     public static void reprendreCompteur(int id){
         if (id > counter) counter = id;
     }
+
     @Override
     public String toString(){
-        return String.format("[%s: %s](id=%d)", getRole(),this.nom ,getId());
+        return String.format("%s #%d - %s", getRole(), getId(), this.nom);
     }
-}
+    }
