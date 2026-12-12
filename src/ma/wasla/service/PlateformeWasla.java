@@ -1,6 +1,10 @@
 package ma.wasla.service;
 
 
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import ma.wasla.exceptions.LivreurIndisponibleException;
 import ma.wasla.exceptions.TransitionEtatInvalideException;
 import ma.wasla.modele.commande.Commande;
@@ -11,11 +15,6 @@ import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.modele.utilisateurs.Utilisateur;
 import ma.wasla.tarifications.StrategieTarification;
 import ma.wasla.tarifications.TarifStandard;
-
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
 
 public class PlateformeWasla implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -67,7 +66,6 @@ public class PlateformeWasla implements Serializable {
         this.tarifActif = s;
     }
 
-    // apres le chargement du fichier : les compteurs static ne sont pas sauvegardes
     public void reprendreCompteurs(){
         for (Client client : clients) Utilisateur.reprendreCompteur(client.getId());
         for (Livreur livreur : livreurs) Utilisateur.reprendreCompteur(livreur.getId());

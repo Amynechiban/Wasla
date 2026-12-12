@@ -1,6 +1,10 @@
 package ma.wasla.ui;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
 import ma.wasla.exceptions.WaslaException;
+import ma.wasla.modele.EtatCommande;
 import ma.wasla.modele.commande.Commande;
 import ma.wasla.modele.commande.Panier;
 import ma.wasla.modele.commande.Plat;
@@ -8,10 +12,6 @@ import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.service.PlateformeWasla;
-
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Scanner;
 
 public class MenuConsole {
     private final Scanner sc = new Scanner(System.in);
@@ -42,11 +42,11 @@ public class MenuConsole {
     void menuRestaurant(){
         IO.print("""
                 1- Voir mes plats
-                2-Voir mes commandes
+                2- Voir mes commandes
                 3- Accepter une commandes
-                4-Marquer une commande prête
-                5-Ajouteur un plat
-                0-Quitter
+                4- Marquer une commande prête
+                5- Ajouteur un plat
+                0- Quitter
                 """);
         IO.print(":");
     }
@@ -55,8 +55,8 @@ public class MenuConsole {
                 1-Voir la commande en cours de livraison
                 2-Voir les commandes prêtes
                 3-Choisir une commande à livrer
-                2-Marquer livrée
-                3-Voir mes gains
+                4-Marquer livrée
+                5-Voir mes gains
                 """);
             IO.println(":");
     }
@@ -130,11 +130,11 @@ public class MenuConsole {
     }
 
     public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
-        Scanner sc = new Scanner(System.in);
+        
         int choix;
         do {
             menuRestaurant();
-            choix = sc.nextInt();
+            choix = lireEntier(0, 5);
             switch (choix){
                 case 1:
                     for (Plat plat : restaurant.getMenu()){
@@ -147,23 +147,18 @@ public class MenuConsole {
                     }
                     break;
                 case 3:
-                    Scanner sc2 = new Scanner(System.in);
-                    int idCommandeAccepte = sc2.nextInt();
                     
-                    for (Commande commande : app.getCommandes()){
-                        if (idCommandeAccepte == commande.getId()){
-                            commande.accepter();
+                    int numCommandeAccepte = lireEntier(0, app.getCommandes().size());
+                    if (app.getCommandes().get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
+                            app.getCommandes().get(numCommandeAccepte-1).accepter();
                         }
-                    }
+                    
                     System.out.println("Commande accepté");
                     break;
                 case 4: 
-                    Scanner sc3 = new Scanner(System.in);
-                    int idCommandePret = sc3.nextInt();
-                    for (Commande commande : app.getCommandes()){
-                        if (idCommandePret == commande.getId()){
-                            app.marquerPrete(commande);
-                        }
+                    int numCommandePret = lireEntier(0, app.getCommandes().size());
+                    if(app.getCommandes().get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
+                        app.getCommandes().get(numCommandePret-1).marquerPrete();
                     }
                     System.out.println("Commande prête");
                     break;
@@ -176,6 +171,7 @@ public class MenuConsole {
                     restaurant.ajouterPlat(plat);
 
                     System.out.println("Plat ajouté");
+                    break;
             }
 
 
@@ -184,26 +180,46 @@ public class MenuConsole {
     public void sessionLivreur(Livreur livreur,PlateformeWasla app){
         Scanner sc = new Scanner(System.in);
         int choix ;
+        List<Commande> commandes = app.getCommandes();
+        Commande commandeLivree= null;
+        int compteurCommandePretes = 0;
         do {
             menuLivreur();
             choix = sc.nextInt();
+            
             switch (choix){
                 case 1:
-                    List<Commande> commandes = app.getCommandes();
-                    for (Commande commande : commandes){
-                        if(commande.getLivreur() == livreur){
-                            IO.println(livreur);
+                    
+                    for (int i=1; i<= app.getCommandes().size(); i++){
+                        if(app.getCommandes().get(i).getLivreur() == livreur){
+                            IO.println(i+"- "+livreur);
+                            commandeLivree = app.getCommandes().get(i);
+
                         }
                     }
                     break;
                 case 2:
-                    // A TERMINER (ne compilait pas, mis en commentaire pendant la fusion) :
-                    // for (Restaurant restaurant: app.restaurants){
-                    //     for (Commande commande: restaurant.commandes ){
-                    //         if(commande.eta)
-                    //     }
-                    // }
-                
+                    
+                    for (int i = 1; i<= app.getCommandes().size();i++){
+                        if ((app.getCommandes().get(i)).getEtat()==EtatCommande.PRETE){
+                            System.out.println(i+"- "+app.getCommandes().get(i));
+                            compteurCommandePretes++;
+                        }
+                    }
+                    break;
+                case 3:
+                    int numCommandeChoisie = lireEntier(0, compteurCommandePretes)-1;
+                    Commande commandeChoisie = app.getCommandes().get(numCommandeChoisie);
+                    app.prendreCommande(livreur, commandeChoisie);
+                    break;
+                case 4: 
+                    commandeLivree.livrer();
+                    System.out.println("Veuillez choisir la commande que vous disposez ");
+        
+                case 5:
+                    System.out.println(livreur.getGain());
+
+                    
 
             }
 

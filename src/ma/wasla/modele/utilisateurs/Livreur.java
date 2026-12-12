@@ -42,10 +42,15 @@ public class Livreur extends Utilisateur implements Localisable {
         this.position = arrivee;
 
     }
+<<<<<<< HEAD
 
     @Override
     public String toString(){
         String statut = disponible ? "disponible" : "en livraison";
         return String.format("%s | %s | %s | gains : %.2f MAD", super.toString(), vehicule, statut, gains);
+=======
+    public double getGain(){
+        return this.gains;
+>>>>>>> 039e78439a90ef81636981002d7d5bb7cc378fcd
     }
 }
