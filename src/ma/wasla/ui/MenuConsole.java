@@ -42,11 +42,11 @@ public class MenuConsole {
     void menuRestaurant(){
         IO.print("""
                 1- Voir mes plats
-                2-Voir mes commandes
+                2- Voir mes commandes
                 3- Accepter une commandes
-                4-Marquer une commande prête
-                5-Ajouteur un plat
-                0-Quitter
+                4- Marquer une commande prête
+                5- Ajouteur un plat
+                0- Quitter
                 """);
         IO.print(":");
     }
@@ -130,11 +130,11 @@ public class MenuConsole {
     }
 
     public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
-        Scanner sc = new Scanner(System.in);
+        
         int choix;
         do {
             menuRestaurant();
-            choix = sc.nextInt();
+            choix = lireEntier(0, 5);
             switch (choix){
                 case 1:
                     for (Plat plat : restaurant.getMenu()){
@@ -147,23 +147,18 @@ public class MenuConsole {
                     }
                     break;
                 case 3:
-                    Scanner sc2 = new Scanner(System.in);
-                    int idCommandeAccepte = sc2.nextInt();
                     
-                    for (Commande commande : app.getCommandes()){
-                        if (idCommandeAccepte == commande.getId()){
-                            commande.accepter();
+                    int numCommandeAccepte = lireEntier(0, app.getCommandes().size());
+                    if (app.getCommandes().get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
+                            app.getCommandes().get(numCommandeAccepte-1).accepter();
                         }
-                    }
+                    
                     System.out.println("Commande accepté");
                     break;
                 case 4: 
-                    Scanner sc3 = new Scanner(System.in);
-                    int idCommandePret = sc3.nextInt();
-                    for (Commande commande : app.getCommandes()){
-                        if (idCommandePret == commande.getId()){
-                            app.marquerPrete(commande);
-                        }
+                    int numCommandePret = lireEntier(0, app.getCommandes().size());
+                    if(app.getCommandes().get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
+                        app.getCommandes().get(numCommandePret-1).marquerPrete();
                     }
                     System.out.println("Commande prête");
                     break;
@@ -176,6 +171,7 @@ public class MenuConsole {
                     restaurant.ajouterPlat(plat);
 
                     System.out.println("Plat ajouté");
+                    break;
             }
 
 
