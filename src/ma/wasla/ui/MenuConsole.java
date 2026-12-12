@@ -52,6 +52,7 @@ public class MenuConsole {
     }
     void menuLivreur(){
         IO.print("""
+
                 1-Voir la commande en cours de livraison
                 2-Voir les commandes prêtes
                 3-Choisir une commande à livrer
@@ -130,32 +131,37 @@ public class MenuConsole {
     }
 
     public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
-        
+        IO.println(restaurant.getOwner().toString());
         int choix;
         do {
             menuRestaurant();
             choix = lireEntier(0, 5);
+            List<Commande> commandes = app.getCommandes();
             switch (choix){
                 case 1:
-                    for (Plat plat : restaurant.getMenu()){
-                        System.out.println(plat.toString());
+                    List<Plat> plats = restaurant.getMenu();
+                    for (int i = 1; i<= plats.size(); i++){
+                        System.out.println(i+"- "+plats.get(i-1).toString());
                     }
                     break;
                 case 2:
-                    for (Commande commande : app.getCommandes()){
-                        System.out.println(commande.toString());
+                    
+                    for (int i = 1; i<= commandes.size(); i++){
+                        System.out.println(i+"- "+commandes.get(i-1).toString());
                     }
                     break;
                 case 3:
                     
                     int numCommandeAccepte = lireEntier(0, app.getCommandes().size());
-                    if (app.getCommandes().get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
-                            app.getCommandes().get(numCommandeAccepte-1).accepter();
+                    if (commandes.get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
+                            commandes.get(numCommandeAccepte-1).accepter();
+                            
                         }
                     
                     System.out.println("Commande accepté");
                     break;
                 case 4: 
+                
                     int numCommandePret = lireEntier(0, app.getCommandes().size());
                     if(app.getCommandes().get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
                         app.getCommandes().get(numCommandePret-1).marquerPrete();
@@ -180,7 +186,6 @@ public class MenuConsole {
     public void sessionLivreur(Livreur livreur,PlateformeWasla app){
         Scanner sc = new Scanner(System.in);
         int choix ;
-        List<Commande> commandes = app.getCommandes();
         Commande commandeLivree= null;
         int compteurCommandePretes = 0;
         do {

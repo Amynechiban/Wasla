@@ -27,8 +27,8 @@ public class Main {
         Restaurant restaurant = app.getRestaurants().getFirst();
         Livreur livreur = app.getLivreurs().getFirst();
 
-        IO.println(restaurant.getMenu());
-        String role = "Restaurant";
+        IO.println(app.getRestaurants());
+        String role = "";
 
         if (role.equals("Client")){
             new MenuConsole().sessionClient(client, app);
