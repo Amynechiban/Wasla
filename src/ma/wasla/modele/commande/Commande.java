@@ -101,7 +101,7 @@ public class Commande implements Identifiable, Serializable {
     }
     @Override
     public String toString(){
-        return ("Commande id: "+ this.id +" ,+"+this.client.toString()+" , etat: "+this.etat+String.format(" ,prix de commande: %.2f ,Total: %.2f", this.calculerFrais(),this.calculerTotal()));
+        return ("Commande id: "+ this.id +" ,"+ this.client.toString()+" , etat: "+this.etat+String.format(" ,prix de commande: %.2f ,Total: %.2f", this.calculerFrais(),this.calculerTotal()));
     }
 
 }
