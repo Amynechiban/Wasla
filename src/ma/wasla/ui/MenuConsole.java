@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import ma.wasla.exceptions.WaslaException;
+import ma.wasla.interfaces.Identifiable;
 import ma.wasla.modele.EtatCommande;
 import ma.wasla.modele.commande.Commande;
 import ma.wasla.modele.commande.Panier;
@@ -62,12 +63,27 @@ public class MenuConsole {
             IO.println(":");
     }
 
-    List<Commande> commandesDe(Client client, PlateformeWasla app){
+
+
+
+    <T extends Identifiable> List<Commande> commandesDe(T entite, PlateformeWasla app){
         List<Commande> resultat = new ArrayList<>();
         for (Commande cmd: app.getCommandes()){
-            if (cmd.getClient().getId() == client.getId()){
-                resultat.add(cmd);
+            if (entite instanceof Client){
+                if (cmd.getClient().getId() == entite.getId()){
+                    resultat.add(cmd);
+                }
+            }if (entite instanceof Restaurant){
+                if (cmd.getRestaurant().getId() == entite.getId()){
+                    resultat.add(cmd);
+                }
             }
+            if (entite instanceof Livreur){
+                if (cmd.getRestaurant().getId() == entite.getId()){
+                    resultat.add(cmd);
+                }
+            }
+
         }
         return resultat;
     }
@@ -76,9 +92,9 @@ public class MenuConsole {
         for (Commande cmd: commandes){
             String s = "";
             for (Plat plat:cmd.getPanier().getLignes().keySet()){
-                s += String.format("plat: %s quantite: %d, ", plat.getNom(),cmd.getPanier().getLignes().get(plat));
+                s += String.format("plat: %s quantite: %d", plat.getNom(),cmd.getPanier().getLignes().get(plat));
             }
-            System.out.printf("id:%d contenu:%s%n", cmd.getId(), s);
+            System.out.printf("id: %d contenu: %s%n, Etat:%s\n", cmd.getId(), s, cmd.getEtat());
 
         }
     }
@@ -136,7 +152,7 @@ public class MenuConsole {
         do {
             menuRestaurant();
             choix = lireEntier(0, 5);
-            List<Commande> commandes = app.getCommandes();
+            List<Commande> commandes = commandesDe(restaurant, app);
             switch (choix){
                 case 1:
                     List<Plat> plats = restaurant.getMenu();
@@ -146,13 +162,11 @@ public class MenuConsole {
                     break;
                 case 2:
                     
-                    for (int i = 1; i<= commandes.size(); i++){
-                        System.out.println(i+"- "+commandes.get(i-1).toString());
-                    }
+                    listCommande(commandes);
                     break;
                 case 3:
                     
-                    int numCommandeAccepte = lireEntier(0, app.getCommandes().size());
+                    int numCommandeAccepte = lireEntier(0, commandes.size());
                     if (commandes.get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
                             commandes.get(numCommandeAccepte-1).accepter();
                             
@@ -162,9 +176,9 @@ public class MenuConsole {
                     break;
                 case 4: 
                 
-                    int numCommandePret = lireEntier(0, app.getCommandes().size());
-                    if(app.getCommandes().get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
-                        app.getCommandes().get(numCommandePret-1).marquerPrete();
+                    int numCommandePret = lireEntier(0, commandesDe(restaurant, app).size());
+                    if(commandes.get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
+                        commandes.get(numCommandePret-1).marquerPrete();
                     }
                     System.out.println("Commande prête");
                     break;

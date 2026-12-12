@@ -21,6 +21,7 @@ public class Commande implements Identifiable, Serializable {
     private EtatCommande etat = EtatCommande.CREE;
 
 
+
     public Commande(Panier panier, Client client, StrategieTarification tarif) throws DonneesInvalide {
         if(panier == null || panier.estVide() ) throw new DonneesInvalide();
         else{
