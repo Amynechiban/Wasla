@@ -1,22 +1,13 @@
 package ma.wasla;
 
-import ma.wasla.modele.Position;
+import java.io.*;
+
 import ma.wasla.modele.commande.Commande;
-import ma.wasla.modele.commande.Panier;
-import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
-import ma.wasla.modele.utilisateurs.Restaurateur;
-import ma.wasla.modele.vehicules.Scooter;
-import ma.wasla.modele.vehicules.Velo;
-import ma.wasla.modele.vehicules.Voiture;
 import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.MenuConsole;
-
-import java.io.*;
-import java.util.ArrayList;
-import java.util.List;
 
 public class Main {
 
@@ -26,15 +17,22 @@ public class Main {
         Client client = app.getClients().getFirst();
         Restaurant restaurant = app.getRestaurants().getFirst();
         Livreur livreur = app.getLivreurs().getFirst();
+        System.out.println(livreur);
+        for (Commande cmd:app.getCommandes()){
+            if (cmd.getId()==1){cmd.marquerPrete();  
+            }
+        }
 
-
-        String role = "Restaurant";
+        String role = "Livreur";
 
         if (role.equals("Client")){
             new MenuConsole().sessionClient(client, app);
         }
         if (role.equals("Restaurant")){
             new MenuConsole().sessionRestaurant(restaurant, app);
+        }
+        if (role.equals("Livreur")){
+            new MenuConsole().sessionLivreur(livreur, app);
         }
 
         //write(app);

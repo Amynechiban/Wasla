@@ -1,5 +1,6 @@
 package ma.wasla.modele.commande;
 
+import java.io.Serializable;
 import ma.wasla.exceptions.DonneesInvalide;
 import ma.wasla.exceptions.TransitionEtatInvalideException;
 import ma.wasla.interfaces.Identifiable;
@@ -7,8 +8,6 @@ import ma.wasla.modele.EtatCommande;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.tarifications.StrategieTarification;
-
-import java.io.Serializable;
 
 public class Commande implements Identifiable, Serializable {
     private static final long serialVersionUID = 1L;
@@ -102,7 +101,7 @@ public class Commande implements Identifiable, Serializable {
     }
     @Override
     public String toString(){
-        return ("Commande id: "+ this.id +" ,"+ this.client.toString()+" , etat: "+this.etat+String.format(" ,prix de commande: %.2f ,Total: %.2f", this.calculerFrais(),this.calculerTotal()));
+        return ("Commande id: "+ this.id +" ,"+ this.client.toString()+" , etat: "+this.etat+String.format(" ,prix de livraison: %.2f ,Total: %.2f", this.calculerFrais(),this.calculerTotal()));
     }
 
 }

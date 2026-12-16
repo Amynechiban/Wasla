@@ -3,6 +3,7 @@ package ma.wasla.modele.utilisateurs;
 import ma.wasla.interfaces.Localisable;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.vehicules.Vehicule;
+import ma.wasla.modele.commande.Commande;
 
 public class Livreur extends Utilisateur implements Localisable {
     private static final long serialVersionUID = 1L;
@@ -27,9 +28,9 @@ public class Livreur extends Utilisateur implements Localisable {
         return this.position;
     }
 
-    public boolean peutTransporter(double poids){
+    public boolean peutTransporter(Commande commande){
         double capacite = this.vehicule.getCapacite();
-        if (poids <= capacite && disponible) return true;
+        if (commande.getPoids() <= capacite && disponible) return true;
         return false;
     }
     public void commencerLivraison(){

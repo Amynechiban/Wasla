@@ -1,6 +1,7 @@
 package ma.wasla.ui;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 import ma.wasla.exceptions.WaslaException;
@@ -54,13 +55,14 @@ public class MenuConsole {
     void menuLivreur(){
         IO.print("""
 
-                1-Voir la commande en cours de livraison
-                2-Voir les commandes prêtes
-                3-Choisir une commande à livrer
-                4-Marquer livrée
-                5-Voir mes gains
+                1- Voir la commande en cours de livraison
+                2- Voir les commandes prêtes
+                3- Choisir une commande à livrer
+                4- Marquer livrée
+                5- Voir mes gains
+                0- Quitter
                 """);
-            IO.println(":");
+            IO.print(":");
     }
 
 
@@ -68,7 +70,8 @@ public class MenuConsole {
 
     <T extends Identifiable> List<Commande> commandesDe(T entite, PlateformeWasla app){
         List<Commande> resultat = new ArrayList<>();
-        for (Commande cmd: app.getCommandes()){
+        List<Commande> commandes = app.getCommandes();
+        for (Commande cmd: commandes){
             if (entite instanceof Client){
                 if (cmd.getClient().getId() == entite.getId()){
                     resultat.add(cmd);
@@ -79,9 +82,10 @@ public class MenuConsole {
                 }
             }
             if (entite instanceof Livreur){
-                if (cmd.getRestaurant().getId() == entite.getId()){
-                    resultat.add(cmd);
-                }
+                if (cmd.getLivreur()!= null){
+                    if (cmd.getLivreur().getId() == entite.getId()){
+                        resultat.add(cmd);
+                }}
             }
 
         }
@@ -148,11 +152,11 @@ public class MenuConsole {
 
     public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
         IO.println(restaurant.getOwner().toString());
+        List<Commande> commandes = commandesDe(restaurant, app);
         int choix;
         do {
             menuRestaurant();
             choix = lireEntier(0, 5);
-            List<Commande> commandes = commandesDe(restaurant, app);
             switch (choix){
                 case 1:
                     List<Plat> plats = restaurant.getMenu();
@@ -188,12 +192,14 @@ public class MenuConsole {
                     Scanner sc5 = new Scanner(System.in);
                     int prixplat = sc5.nextInt();
                     Plat plat = new Plat(prixplat, nomplat, restaurant);
-                    restaurant.ajouterPlat(plat);
-
-                    System.out.println("Plat ajouté");
+                  
+                    if (!restaurant.getMenu().contains(plat)){
+                        restaurant.ajouterPlat(plat);
+                        System.out.println("Plat ajouté");
+                    }
                     break;
-            }
 
+            }
 
         }while(choix != 0);
     }
@@ -201,47 +207,49 @@ public class MenuConsole {
         Scanner sc = new Scanner(System.in);
         int choix ;
         Commande commandeLivree= null;
-        int compteurCommandePretes = 0;
+        
+        List<Commande> commandesPretes = new ArrayList<>();
+        for (Commande cmd : app.getCommandes()){
+            if (cmd.getEtat()== EtatCommande.PRETE){
+                commandesPretes.add(cmd);
+            }
+        }
+
         do {
+            List<Commande> commandes = commandesDe(livreur, app);
             menuLivreur();
             choix = sc.nextInt();
-            
             switch (choix){
                 case 1:
-                    
-                    for (int i=1; i<= app.getCommandes().size(); i++){
-                        if(app.getCommandes().get(i).getLivreur() == livreur){
-                            IO.println(i+"- "+livreur);
-                            commandeLivree = app.getCommandes().get(i);
-
+                    int compteur1 = 0;
+                    for (Commande commande : commandes){
+                        if (commande.getEtat()==EtatCommande.EN_LIVRAISON){
+                            compteur1++;
+                            IO.println(compteur1+"- "+commande);
                         }
                     }
                     break;
                 case 2:
-                    
-                    for (int i = 1; i<= app.getCommandes().size();i++){
-                        if ((app.getCommandes().get(i)).getEtat()==EtatCommande.PRETE){
-                            System.out.println(i+"- "+app.getCommandes().get(i));
-                            compteurCommandePretes++;
-                        }
-                    }
+                   for (int i = 0; i < commandesPretes.size();i++){
+                    System.out.println(i+1 +"- "+ commandesPretes.get(i));
+                   }
                     break;
                 case 3:
-                    int numCommandeChoisie = lireEntier(0, compteurCommandePretes)-1;
-                    Commande commandeChoisie = app.getCommandes().get(numCommandeChoisie);
-                    app.prendreCommande(livreur, commandeChoisie);
+                    int numCommandeChoisie = lireEntier(0, app.getCommandes().size())-1;
+                    Commande commandeChoisie = commandesPretes.get(numCommandeChoisie);
+                    if (livreur.peutTransporter(commandeChoisie)){app.prendreCommande(livreur, commandeChoisie);
+                        commandeLivree = commandeChoisie;
+                    }
+                    else{System.out.println("Opération invalide");}
                     break;
                 case 4: 
-                    commandeLivree.livrer();
-                    System.out.println("Veuillez choisir la commande que vous disposez ");
-        
+                    if(commandeLivree != null){commandeLivree.livrer();}
+                    else{System.out.println("Veuiller choisir une commande");}
+                    break;
                 case 5:
                     System.out.println(livreur.getGain());
-
-                    
-
+                    break;
             }
-
         }while(choix != 0);
     }
 

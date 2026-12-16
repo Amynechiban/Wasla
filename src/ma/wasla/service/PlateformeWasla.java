@@ -57,7 +57,7 @@ public class PlateformeWasla implements Serializable {
     }
 
     public void prendreCommande(Livreur livreur, Commande commande) throws LivreurIndisponibleException, TransitionEtatInvalideException{
-        if (!livreur.peutTransporter(commande.getPoids())){
+        if (!livreur.peutTransporter(commande)){
             throw new LivreurIndisponibleException(String.valueOf(commande.getId()));
         }
         commande.demarrerLivraison(livreur);
