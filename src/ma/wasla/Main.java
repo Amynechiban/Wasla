@@ -1,7 +1,7 @@
 package ma.wasla;
 
 import java.io.*;
-
+import java.util.Scanner;
 import ma.wasla.modele.commande.Commande;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
@@ -17,24 +17,26 @@ public class Main {
         Client client = app.getClients().getFirst();
         Restaurant restaurant = app.getRestaurants().getFirst();
         Livreur livreur = app.getLivreurs().getFirst();
-        System.out.println(livreur);
-        for (Commande cmd:app.getCommandes()){
-            if (cmd.getId()==1){cmd.marquerPrete();  
-            }
-        }
+        System.out.print("""
+                1- Client
+                2- Restaurateur
+                3- Livreur
+                0- Quitter
+                """);
+        Scanner sc = new Scanner(System.in);
 
-        String role = "Livreur";
-
-        if (role.equals("Client")){
+        int role = sc.nextInt();
+        
+        if (role == 1){
             new MenuConsole().sessionClient(client, app);
         }
-        if (role.equals("Restaurant")){
+        if (role == 2){
             new MenuConsole().sessionRestaurant(restaurant, app);
         }
-        if (role.equals("Livreur")){
+        if (role == 3){
             new MenuConsole().sessionLivreur(livreur, app);
         }
-
+        
         //write(app);
     }
 

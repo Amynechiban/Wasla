@@ -236,11 +236,11 @@ public class MenuConsole {
                     break;
                 case 3:
                     int numCommandeChoisie = lireEntier(0, app.getCommandes().size())-1;
-                    Commande commandeChoisie = commandesPretes.get(numCommandeChoisie);
-                    if (livreur.peutTransporter(commandeChoisie)){app.prendreCommande(livreur, commandeChoisie);
+                    if(commandesPretes.size()!=0){Commande commandeChoisie = commandesPretes.get(numCommandeChoisie);
+                    app.prendreCommande(livreur, commandeChoisie);
                         commandeLivree = commandeChoisie;
                     }
-                    else{System.out.println("Opération invalide");}
+                    else{System.out.println("Aucune commande n'est disponible");}
                     break;
                 case 4: 
                     if(commandeLivree != null){commandeLivree.livrer();}
