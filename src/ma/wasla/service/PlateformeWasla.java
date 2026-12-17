@@ -66,6 +66,28 @@ public class PlateformeWasla implements Serializable {
         this.tarifActif = s;
     }
 
+    public Client trouverClient(String username){
+        for (Client client : clients){
+            if (username.equals(client.getUsername())) return client;
+        }
+        return null;
+    }
+    public Livreur trouverLivreur(String username){
+        for (Livreur livreur : livreurs){
+            if (username.equals(livreur.getUsername())) return livreur;
+        }
+        return null;
+    }
+    public Restaurant trouverRestaurant(String username){
+        for (Restaurant restaurant : restaurants){
+            if (username.equals(restaurant.getOwner().getUsername())) return restaurant;
+        }
+        return null;
+    }
+    public boolean usernameExiste(String username){
+        return trouverClient(username) != null || trouverLivreur(username) != null || trouverRestaurant(username) != null;
+    }
+
     public void reprendreCompteurs(){
         for (Client client : clients) Utilisateur.reprendreCompteur(client.getId());
         for (Livreur livreur : livreurs) Utilisateur.reprendreCompteur(livreur.getId());

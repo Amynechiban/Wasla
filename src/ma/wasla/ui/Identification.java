@@ -13,35 +13,47 @@ import ma.wasla.modele.vehicules.Voiture;
 import java.util.Scanner;
 public class Identification {
     PlateformeWasla app;
-    static final Scanner sc = new Scanner(System.in);
 
     public Identification(PlateformeWasla app){
         this.app = app;
     }
-    public void creerClient(){
-        String nomClient = sc.nextLine();
-        String p = sc.nextLine();
-        String[] coordonnees = p.split("");
-        Position position = new Position(Double.parseDouble(coordonnees[0]),Double.parseDouble(coordonnees[1]));
-        Client client = new Client(nomClient, position);
+
+    private String lireUsername(){
+        while (true){
+            String username = MenuConsole.lireTexte("Entrez votre nom d'utilisateur : ");
+            if (!app.usernameExiste(username)) return username;
+            IO.println("Ce nom d'utilisateur existe deja");
+        }
+    }
+
+    private Position lirePosition(){
+        double x = MenuConsole.lireDouble("Coordonnee X : ");
+        double y = MenuConsole.lireDouble("Coordonnee Y : ");
+        return new Position(x, y);
+    }
+    public  void creerClient(){
+        String nomClient = MenuConsole.lireTexte("Entrez votre nom : ");
+        String username = lireUsername();
+        Position position = lirePosition();
+        Client client = new Client(nomClient, username,position);
         app.ajouter(client);
     }
     public void creerRestaurant(){
-        String nomRestaurant = sc.nextLine();
-        String nomRestaurateur = sc.nextLine();
-        Restaurateur restaurateur = new Restaurateur(nomRestaurateur);
-        String p = sc.nextLine();
-        String[] coordonnees = p.split("");
-        Position position = new Position(Double.parseDouble(coordonnees[0]),Double.parseDouble(coordonnees[1]));
+        String nomRestaurant = MenuConsole.lireTexte("Entrer le nom de restaurant: ");
+        String nomRestaurateur = MenuConsole.lireTexte("Entrer le nom du restaurateur: ");
+        String username = lireUsername();
+
+        Restaurateur restaurateur = new Restaurateur(nomRestaurateur, username);
+        Position position = lirePosition();
         Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant);
         app.ajouter(restaurant);
     }
     public void creerLivreur(){
-        String nomLivreur = sc.nextLine();
-        String p = sc.nextLine();
-        String[] coordonnees = p.split("");
-        Position position = new Position(Double.parseDouble(coordonnees[0]),Double.parseDouble(coordonnees[1]));
+        String nomLivreur = MenuConsole.lireTexte("Entrez votre nom : ");
+        String username = lireUsername();
+        Position position = lirePosition();
         Vehicule vehicule = new Velo();
+
         System.out.println("Veuiller choisir un Vehicule");
         System.out.print("""
 
@@ -50,7 +62,7 @@ public class Identification {
                 3- Velo
 
                 """);
-        int choix = sc.nextInt();
+        int choix = MenuConsole.lireEntier(1, 3);
         if (choix == 1){
             vehicule = new Voiture();
         }
@@ -60,7 +72,7 @@ public class Identification {
         if (choix == 3){
             vehicule = new Velo();
         }
-        Livreur livreur = new Livreur(nomLivreur, vehicule, position);
+        Livreur livreur = new Livreur(nomLivreur, username,vehicule, position);
         app.ajouter(livreur);
     }
 

@@ -1,44 +1,102 @@
 package ma.wasla;
 
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
-import ma.wasla.modele.commande.Commande;
+
+import ma.wasla.modele.Position;
+import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
+import ma.wasla.modele.utilisateurs.Restaurateur;
+import ma.wasla.modele.vehicules.Scooter;
+import ma.wasla.modele.vehicules.Velo;
+import ma.wasla.modele.vehicules.Voiture;
 import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.MenuConsole;
+import ma.wasla.ui.Identification;
 
 public class Main {
 
     public static void main(String[] args) {
+        //write(donneesDemo());
+
+
         PlateformeWasla app = read();
 
-        Client client = app.getClients().getFirst();
-        Restaurant restaurant = app.getRestaurants().getFirst();
-        Livreur livreur = app.getLivreurs().getFirst();
-        System.out.print("""
+        int choix;
+
+        IO.println("-----Bienvenu chez Wasla-----");
+        IO.println("-----Connectez vous en tant que-----");
+        do {
+            System.out.print("""
+                1- Login
+                2- Signup
+                0- Quitter
+                """);
+            IO.println(':');
+            choix = MenuConsole.lireEntier(0,2);
+            switch (choix){
+                case 0:break;
+                case 1:
+                    System.out.print("""
                 1- Client
                 2- Restaurateur
                 3- Livreur
                 0- Quitter
                 """);
-        Scanner sc = new Scanner(System.in);
+                    IO.println(':');
+                    int role = MenuConsole.lireEntier(0,3);
+                    if (role == 0) break;
+                    String username = MenuConsole.lireTexte("Nom d'utilisateur : ");
+                    switch (role){
+                        case 1:
+                            Client client = app.trouverClient(username);
+                            if (client == null) IO.println("Utilisateur introuvable");
+                            else new MenuConsole().sessionClient(client, app);
+                            break;
+                        case 2:
+                            Restaurant restaurant = app.trouverRestaurant(username);
+                            if (restaurant == null) IO.println("Utilisateur introuvable");
+                            else new MenuConsole().sessionRestaurant(restaurant, app);
+                            break;
+                        case 3:
+                            Livreur livreur = app.trouverLivreur(username);
+                            if (livreur == null) IO.println("Utilisateur introuvable");
+                            else new MenuConsole().sessionLivreur(livreur, app);
+                            break;
+                    }
+                    break;
+                case 2:
+                    Identification identification = new Identification(app);
+                    System.out.print("""
+                1- Client
+                2- Restaurateur
+                3- Livreur
+                0- Quitter
+                """);
+                    IO.println(':');
+                    int RoleSignup = MenuConsole.lireEntier(0,3);
+                    switch (RoleSignup){
+                        case 0:break;
+                        case 1:
+                            identification.creerClient();
+                            break;
+                        case 2:
+                            identification.creerRestaurant();
+                            break;
+                        case 3:
+                            identification.creerLivreur();
+                            break;
+                    }
 
-        int role = sc.nextInt();
-        
-        if (role == 1){
-            
-            new MenuConsole().sessionClient(client, app);
-        }
-        if (role == 2){
-            new MenuConsole().sessionRestaurant(restaurant, app);
-        }
-        if (role == 3){
-            new MenuConsole().sessionLivreur(livreur, app);
-        }
-        
-        //write(app);
+            }
+
+        }while(choix != 0);
+
+        write(app);
     }
 
     static PlateformeWasla read() {
@@ -63,6 +121,30 @@ public class Main {
     }
 
     static PlateformeWasla donneesDemo() {
-        return null;
+        Restaurateur hassan = new Restaurateur("Hassan", "hassan");
+        Restaurateur leila = new Restaurateur("Leila", "leila");
+        Restaurant darTajine = new Restaurant(new Position(2, 3), hassan, "Dar Tajine");
+        Restaurant pizzaMedina = new Restaurant(new Position(8, 1), leila, "Pizza Medina");
+
+        darTajine.ajouterPlat(new Plat(60, "Tajine poulet", 1.2, darTajine));
+        darTajine.ajouterPlat(new Plat(75, "Couscous royal", 1.5, darTajine));
+        darTajine.ajouterPlat(new Plat(15, "Harira", darTajine));
+        pizzaMedina.ajouterPlat(new Plat(55, "Pizza margherita", 0.8, pizzaMedina));
+        pizzaMedina.ajouterPlat(new Plat(70, "Pizza 4 fromages", 0.9, pizzaMedina));
+
+        List<Client> clients = new ArrayList<>();
+        clients.add(new Client("Amine", "amine", new Position(0, 0)));
+        clients.add(new Client("Sara", "sara", new Position(5, 5)));
+
+        List<Restaurant> restaurants = new ArrayList<>();
+        restaurants.add(darTajine);
+        restaurants.add(pizzaMedina);
+
+        List<Livreur> livreurs = new ArrayList<>();
+        livreurs.add(new Livreur("Youssef", "youssef", new Velo(), new Position(1, 1)));
+        livreurs.add(new Livreur("Karim", "karim", new Scooter(), new Position(4, 2)));
+        livreurs.add(new Livreur("Omar", "omar", new Voiture(), new Position(6, 6)));
+
+        return new PlateformeWasla(clients, restaurants, livreurs);
     }
 }

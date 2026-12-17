@@ -16,7 +16,7 @@ import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.service.PlateformeWasla;
 
 public class MenuConsole {
-    private final Scanner sc = new Scanner(System.in);
+    private static final Scanner sc = new Scanner(System.in);
 
     void listPlat(Restaurant restaurant){
         for (int i = 0; i < restaurant.getMenu().size(); i++){
@@ -29,17 +29,18 @@ public class MenuConsole {
         for (int i = 0; i < app.getRestaurants().size(); i++){
             System.out.printf("%d- %s%n",i+1,app.getRestaurants().get(i));
         }
-        System.out.println("0- Quitter");
+        System.out.println("0- Quitter\n");
     }
 
     void menuClient(){
         IO.println("""
                 1- Commander
                 2- Voir mes commande
-                3- Annuler commande
-                0- Quitter
+                3- Annuler une commande
                 0- Quitter
                 """);
+        IO.print(":");
+
     }
     void menuRestaurant(){
         IO.print("""
@@ -51,6 +52,7 @@ public class MenuConsole {
                 0- Quitter
                 """);
         IO.print(":");
+
     }
     void menuLivreur(){
         IO.print("""
@@ -71,6 +73,7 @@ public class MenuConsole {
     <T extends Identifiable> List<Commande> commandesDe(T entite, PlateformeWasla app){
         List<Commande> resultat = new ArrayList<>();
         List<Commande> commandes = app.getCommandes();
+
         for (Commande cmd: commandes){
             if (entite instanceof Client){
                 if (cmd.getClient().getId() == entite.getId()){
@@ -93,13 +96,17 @@ public class MenuConsole {
     }
 
     void listCommande(List<Commande> commandes){
-        for (Commande cmd: commandes){
+        if (commandes.isEmpty()){
+            IO.println("Aucune commande");
+            return;
+        }
+        for (int i = 0; i < commandes.size(); i++){
+            Commande cmd = commandes.get(i);
             String s = "";
-            for (Plat plat:cmd.getPanier().getLignes().keySet()){
-                s += String.format("plat: %s quantite: %d", plat.getNom(),cmd.getPanier().getLignes().get(plat));
+            for (Plat plat : cmd.getPanier().getLignes().keySet()){
+                s += String.format("%s x%d, ", plat.getNom(), cmd.getPanier().getLignes().get(plat));
             }
-            System.out.printf("id: %d contenu: %s%n, Etat:%s\n", cmd.getId(), s, cmd.getEtat());
-
+            System.out.printf("%d- Commande #%d | %s| Etat : %s%n", i + 1, cmd.getId(), s, cmd.getEtat());
         }
     }
 
@@ -112,16 +119,21 @@ public class MenuConsole {
                 switch (choix){
                     case 1:
                         listRestaurant(app);
+
                         int numRestaurant = lireEntier(0, app.getRestaurants().size());
                         if (numRestaurant == 0) break;
+
                         Restaurant restaurant = app.getRestaurants().get(numRestaurant - 1);
                         listPlat(restaurant);
+
                         int numPlat = lireEntier(0, restaurant.getMenu().size());
                         if (numPlat == 0) break;
+
                         Panier panier = new Panier();
                         panier.ajouter(restaurant.getMenu().get(numPlat - 1));
                         app.creerCommande(client,panier);
-                        IO.println("Order created successfully");
+
+                        IO.println("Commande crée avec succès");
                         break;
                     case 2:
                         listCommande(commandesDe(client, app));
@@ -129,17 +141,20 @@ public class MenuConsole {
                     case 3:
                         List<Commande> mesCommandes = commandesDe(client, app);
                         if (mesCommandes.isEmpty()){
-                            IO.println("Commande non trouvee");
+                            IO.println("Commande non trouvée");
                             break;
                         }
                         for (int i = 0; i < mesCommandes.size(); i++){
                             System.out.printf("%d- %s%n", i+1, mesCommandes.get(i));
                         }
                         System.out.println("0- Quitter");
+
                         int numCommande = lireEntier(0, mesCommandes.size());
                         if (numCommande == 0) break;
+
                         mesCommandes.get(numCommande - 1).annuler();
                         IO.println("Commande annulee");
+
                         break;
                 }
             } catch (WaslaException e){
@@ -157,103 +172,109 @@ public class MenuConsole {
         do {
             menuRestaurant();
             choix = lireEntier(0, 5);
-            switch (choix){
-                case 1:
-                    List<Plat> plats = restaurant.getMenu();
-                    for (int i = 1; i<= plats.size(); i++){
-                        System.out.println(i+"- "+plats.get(i-1).toString());
-                    }
-                    break;
-                case 2:
-                    
-                    listCommande(commandes);
-                    break;
-                case 3:
-                    
-                    int numCommandeAccepte = lireEntier(0, commandes.size());
-                    if (commandes.get(numCommandeAccepte-1).getEtat()== EtatCommande.CREE){
-                            commandes.get(numCommandeAccepte-1).accepter();
-                            
+            try {
+                switch (choix) {
+                    case 1:
+                        List<Plat> plats = restaurant.getMenu();
+                        for (int i = 1; i <= plats.size(); i++) {
+                            System.out.println(i + "- " + plats.get(i - 1).toString());
                         }
-                    
-                    System.out.println("Commande accepté");
-                    break;
-                case 4: 
-                
-                    int numCommandePret = lireEntier(0, commandesDe(restaurant, app).size());
-                    if(commandes.get(numCommandePret-1).getEtat() == EtatCommande.EN_PREPARATION){
-                        commandes.get(numCommandePret-1).marquerPrete();
-                    }
-                    System.out.println("Commande prête");
-                    break;
-                case 5:
-                    Scanner sc4 = new Scanner(System.in);
-                    String nomplat = sc4.nextLine();
-                    Scanner sc5 = new Scanner(System.in);
-                    int prixplat = sc5.nextInt();
-                    Plat plat = new Plat(prixplat, nomplat, restaurant);
-                  
-                    if (!restaurant.getMenu().contains(plat)){
-                        restaurant.ajouterPlat(plat);
-                        System.out.println("Plat ajouté");
-                    }
-                    break;
-
+                        break;
+                    case 2:
+                        listCommande(commandes);
+                        break;
+                    case 3:
+                        listCommande(commandes);
+                        IO.println("0- Retour");
+                        int numCommandeAccepte = lireEntier(0, commandes.size());
+                        if (numCommandeAccepte == 0) break;
+                        commandes.get(numCommandeAccepte - 1).accepter();
+                        IO.println("Commande acceptee");
+                        break;
+                    case 4:
+                        listCommande(commandes);
+                        IO.println("0- Retour");
+                        int numCommandePret = lireEntier(0, commandes.size());
+                        if (numCommandePret == 0) break;
+                        commandes.get(numCommandePret - 1).marquerPrete();
+                        IO.println("Commande prete");
+                        break;
+                    case 5:
+                        String nomplat = lireTexte("Nom du plat : ");
+                        double prixplat = lireDouble("Prix : ");
+                        Plat plat = new Plat(prixplat, nomplat, restaurant);
+                        if (!restaurant.getMenu().contains(plat)) {
+                            restaurant.ajouterPlat(plat);
+                            System.out.println("Plat ajouté");
+                        }
+                        break;
+                }
+            }catch (WaslaException e){
+                IO.println("Erreur : " + e.getMessage());
             }
 
         }while(choix != 0);
     }
-    public void sessionLivreur(Livreur livreur,PlateformeWasla app){
-        Scanner sc = new Scanner(System.in);
-        int choix ;
-        Commande commandeLivree= null;
-        
-        List<Commande> commandesPretes = new ArrayList<>();
-        for (Commande cmd : app.getCommandes()){
-            if (cmd.getEtat()== EtatCommande.PRETE){
-                commandesPretes.add(cmd);
-            }
-        }
 
+    public void sessionLivreur(Livreur livreur,PlateformeWasla app){
+        int choix ;
         do {
             List<Commande> commandes = commandesDe(livreur, app);
+            List<Commande> commandesPretes = new ArrayList<>();
+            for (Commande cmd : app.getCommandes()){
+                if (cmd.getEtat() == EtatCommande.PRETE){
+                    commandesPretes.add(cmd);
+                }
+            }
+            Commande enCours = null;
+            for (Commande cmd : commandes){
+                if (cmd.getEtat() == EtatCommande.EN_LIVRAISON){
+                    enCours = cmd;
+                }
+            }
+
             menuLivreur();
-            choix = sc.nextInt();
-            switch (choix){
-                case 1:
-                    int compteur1 = 0;
-                    for (Commande commande : commandes){
-                        if (commande.getEtat()==EtatCommande.EN_LIVRAISON){
-                            compteur1++;
-                            IO.println(compteur1+"- "+commande);
+            choix = lireEntier(0, 5);
+
+            try {
+                switch (choix) {
+                    case 1:
+                        if (enCours == null) IO.println("Aucune livraison en cours");
+                        else IO.println(enCours);
+                        break;
+                    case 2:
+                        listCommande(commandesPretes);
+                        break;
+                    case 3:
+                        if (commandesPretes.isEmpty()) {
+                            IO.println("Aucune commande n'est disponible");
+                            break;
                         }
-                    }
-                    break;
-                case 2:
-                   for (int i = 0; i < commandesPretes.size();i++){
-                    System.out.println(i+1 +"- "+ commandesPretes.get(i));
-                   }
-                    break;
-                case 3:
-                    int numCommandeChoisie = lireEntier(0, app.getCommandes().size())-1;
-                    if(commandesPretes.size()!=0){Commande commandeChoisie = commandesPretes.get(numCommandeChoisie);
-                    app.prendreCommande(livreur, commandeChoisie);
-                        commandeLivree = commandeChoisie;
-                    }
-                    else{System.out.println("Aucune commande n'est disponible");}
-                    break;
-                case 4: 
-                    if(commandeLivree != null){commandeLivree.livrer();}
-                    else{System.out.println("Veuiller choisir une commande");}
-                    break;
-                case 5:
-                    System.out.println(livreur.getGain());
-                    break;
+                        listCommande(commandesPretes);
+                        IO.println("0- Retour");
+                        int numCommandeChoisie = lireEntier(0, commandesPretes.size());
+                        if (numCommandeChoisie == 0) break;
+                        app.prendreCommande(livreur, commandesPretes.get(numCommandeChoisie - 1));
+                        IO.println("Livraison commencee");
+                        break;
+                    case 4:
+                        if (enCours == null) {
+                            IO.println("Aucune livraison en cours");
+                            break;
+                        }
+                        enCours.livrer();
+                        IO.println("Commande livree");
+                        break;
+                    case 5:
+                        System.out.printf("Vos gains : %.2f MAD%n", livreur.getGain());
+                        break;
+                }
+            }catch (WaslaException e){
+                IO.println("Erreur : " + e.getMessage());
             }
         }while(choix != 0);
     }
-
-    private int lireEntier(int min, int max){
+    public static int lireEntier(int min, int max){
         while (true){
             try {
                 int n = Integer.parseInt(sc.nextLine().trim());
@@ -261,6 +282,24 @@ public class MenuConsole {
             } catch (NumberFormatException e){
             }
             IO.println("Entrez un nombre entre " + min + " et " + max);
+        }
+    }
+    public static String lireTexte(String question){
+        while (true){
+            IO.print(question);
+            String texte = sc.nextLine().trim();
+            if (!texte.isEmpty()) return texte;
+        }
+    }
+
+    public static double lireDouble(String question){
+        while (true){
+            IO.print(question);
+            try {
+                return Double.parseDouble(sc.nextLine().trim());
+            } catch (NumberFormatException e){
+                IO.println("Entrez un nombre (exemple : 12.5)");
+            }
         }
     }
 

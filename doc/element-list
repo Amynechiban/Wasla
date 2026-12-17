@@ -1,0 +1,10 @@
+ma.wasla
+ma.wasla.exceptions
+ma.wasla.interfaces
+ma.wasla.modele
+ma.wasla.modele.commande
+ma.wasla.modele.utilisateurs
+ma.wasla.modele.vehicules
+ma.wasla.service
+ma.wasla.tarifications
+ma.wasla.ui

@@ -12,10 +12,11 @@ public class Livreur extends Utilisateur implements Localisable {
     private boolean disponible = true;
     private double gains = 0;
 
-    public Livreur(String nom, Vehicule v, Position p){
-        super(nom);
+    public Livreur(String nom, String username, Vehicule v, Position p){
+        super(nom, username);
         this.vehicule = v;
         this.position = p;
+
 
     }
     @Override
