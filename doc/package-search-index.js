@@ -1,1 +1,0 @@
-packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"ma.wasla"},{"l":"ma.wasla.exceptions"},{"l":"ma.wasla.interfaces"},{"l":"ma.wasla.modele"},{"l":"ma.wasla.modele.commande"},{"l":"ma.wasla.modele.utilisateurs"},{"l":"ma.wasla.modele.vehicules"},{"l":"ma.wasla.service"},{"l":"ma.wasla.tarifications"},{"l":"ma.wasla.ui"}];updateSearchResults();
