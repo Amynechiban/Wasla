@@ -11,6 +11,10 @@ public class Client extends Utilisateur implements Localisable {
         super(nom, username);
         this.position = p;
     }
+    public Client(String nom, String username,Position position, String password){
+        this(nom, username, position);
+        this.setPassword(password);
+    }
 
     @Override
     public String getRole(){

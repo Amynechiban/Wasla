@@ -51,20 +51,21 @@ public class Main {
                     int role = MenuConsole.lireEntier(0,3);
                     if (role == 0) break;
                     String username = MenuConsole.lireTexte("Nom d'utilisateur : ");
+                    String password = MenuConsole.lireTexte("Entrer votre mot de passe : ");
                     switch (role){
                         case 1:
-                            Client client = app.trouverClient(username);
-                            if (client == null) IO.println("Utilisateur introuvable");
+                            Client client = app.trouverClient(username, password);
+                            if (client == null) IO.println("Utilisateur ou mot de passe incorrect");
                             else new MenuConsole().sessionClient(client, app);
                             break;
                         case 2:
-                            Restaurant restaurant = app.trouverRestaurant(username);
-                            if (restaurant == null) IO.println("Utilisateur introuvable");
+                            Restaurant restaurant = app.trouverRestaurant(username, password);
+                            if (restaurant == null) IO.println("Utilisateur ou mot de passe incorrect");
                             else new MenuConsole().sessionRestaurant(restaurant, app);
                             break;
                         case 3:
-                            Livreur livreur = app.trouverLivreur(username);
-                            if (livreur == null) IO.println("Utilisateur introuvable");
+                            Livreur livreur = app.trouverLivreur(username, password);
+                            if (livreur == null) IO.println("Utilisateur ou mot de passe incorrect");
                             else new MenuConsole().sessionLivreur(livreur, app);
                             break;
                     }

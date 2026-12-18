@@ -1,14 +1,13 @@
 package ma.wasla.modele.utilisateurs;
 
+import java.io.Serializable;
 import ma.wasla.exceptions.DonneesInvalide;
 import ma.wasla.interfaces.Identifiable;
 import ma.wasla.interfaces.Notifiable;
 
-import java.io.Serializable;
-
 public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
     private static final long serialVersionUID = 1L;
-
+    private String password="";
     private static int counter;
     private int id;
     private String nom;
@@ -51,4 +50,11 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     public String toString(){
         return String.format("%s #%d - %s", getRole(), getId(), this.nom);
     }
+    
+    public void setPassword(String password){
+        this.password = password;
     }
+    public String getPassword(){
+        return this.password;
+    }
+}

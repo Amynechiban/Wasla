@@ -1,5 +1,4 @@
 package ma.wasla.ui;
-import ma.wasla.service.PlateformeWasla;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
@@ -9,8 +8,9 @@ import ma.wasla.modele.vehicules.Scooter;
 import ma.wasla.modele.vehicules.Vehicule;
 import ma.wasla.modele.vehicules.Velo;
 import ma.wasla.modele.vehicules.Voiture;
+import ma.wasla.service.PlateformeWasla;
 
-import java.util.Scanner;
+
 public class Identification {
     PlateformeWasla app;
 
@@ -21,8 +21,16 @@ public class Identification {
     private String lireUsername(){
         while (true){
             String username = MenuConsole.lireTexte("Entrez votre nom d'utilisateur : ");
-            if (!app.usernameExiste(username)) return username;
+            if (!app.usernameExiste(username,"")) return username;
             IO.println("Ce nom d'utilisateur existe deja");
+        }
+    }
+    
+    private String lirePassword(){
+        while (true){
+            String password = MenuConsole.lireTexte("Entrer votre mot de : ");
+            if (password.length()>=6 ){ return password ;}
+            IO.println("Veuillez choisir un mot de passe contenant au moins 6 caractères");
         }
     }
 
@@ -34,23 +42,25 @@ public class Identification {
     public  void creerClient(){
         String nomClient = MenuConsole.lireTexte("Entrez votre nom : ");
         String username = lireUsername();
+        String password = lirePassword();
         Position position = lirePosition();
-        Client client = new Client(nomClient, username,position);
+        Client client = new Client(nomClient, username, position, password);
         app.ajouter(client);
     }
     public void creerRestaurant(){
         String nomRestaurant = MenuConsole.lireTexte("Entrer le nom de restaurant: ");
         String nomRestaurateur = MenuConsole.lireTexte("Entrer le nom du restaurateur: ");
+        String password = lirePassword();
         String username = lireUsername();
-
         Restaurateur restaurateur = new Restaurateur(nomRestaurateur, username);
         Position position = lirePosition();
-        Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant);
+        Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant, password);
         app.ajouter(restaurant);
     }
     public void creerLivreur(){
         String nomLivreur = MenuConsole.lireTexte("Entrez votre nom : ");
         String username = lireUsername();
+        String password = lirePassword();
         Position position = lirePosition();
         Vehicule vehicule = new Velo();
 
@@ -72,13 +82,9 @@ public class Identification {
         if (choix == 3){
             vehicule = new Velo();
         }
-        Livreur livreur = new Livreur(nomLivreur, username,vehicule, position);
+        Livreur livreur = new Livreur(nomLivreur, username,vehicule, position, password);
         app.ajouter(livreur);
     }
 
-    public void loginClient(){
-        String nomClient = sc.nextLine();
-        String password = sc.nextLine();
-        
-    }
+   
 }
