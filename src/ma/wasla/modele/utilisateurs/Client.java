@@ -7,8 +7,8 @@ public class Client extends Utilisateur implements Localisable {
     private Position position;
     private static final long serialVersionUID = 1L;
 
-    public Client(String nom, Position p){
-        super(nom);
+    public Client(String nom, String username, Position p){
+        super(nom, username);
         this.position = p;
     }
 

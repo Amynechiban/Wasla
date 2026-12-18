@@ -12,14 +12,19 @@ public abstract class Utilisateur implements Identifiable, Notifiable, Serializa
     private static int counter;
     private int id;
     private String nom;
+    private String username;
 
-    public Utilisateur(String nom) throws DonneesInvalide {
-        if (nom == null) throw new DonneesInvalide();
+    public Utilisateur(String nom, String username) throws DonneesInvalide {
+        if (nom == null || username == null) throw new DonneesInvalide();
         else {
             this.id = ++counter;
             this.nom = nom;
+            this.username = username;
         }
 
+    }
+    public String getUsername(){
+        return username;
     }
     @Override
     public void notifier(String message){
