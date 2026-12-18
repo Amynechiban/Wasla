@@ -64,4 +64,9 @@ public class Identification {
         app.ajouter(livreur);
     }
 
+    public void loginClient(){
+        String nomClient = sc.nextLine();
+        String password = sc.nextLine();
+        
+    }
 }
