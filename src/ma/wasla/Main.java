@@ -36,7 +36,7 @@ public class Main {
                 2- Signup
                 0- Quitter
                 """);
-            IO.println(':');
+            IO.print(':');
             choix = MenuConsole.lireEntier(0,2);
             switch (choix){
                 case 0:break;
@@ -51,7 +51,7 @@ public class Main {
                     int role = MenuConsole.lireEntier(0,3);
                     if (role == 0) break;
                     String username = MenuConsole.lireTexte("Nom d'utilisateur : ");
-                    String password = MenuConsole.lireTexte("Entrer votre mot de passe : ");
+                    String password = "";//MenuConsole.lireTexte("Entrer votre mot de passe : ");
                     switch (role){
                         case 1:
                             Client client = app.trouverClient(username, password);
@@ -98,6 +98,7 @@ public class Main {
         }while(choix != 0);
 
         write(app);
+        
     }
 
     static PlateformeWasla read() {

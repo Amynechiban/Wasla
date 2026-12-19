@@ -31,6 +31,20 @@ public class MenuConsole {
         }
         System.out.println("0- Quitter\n");
     }
+    void listCommande(List<Commande> commandes){
+        if (commandes.isEmpty()){
+            IO.println("Aucune commande");
+            return;
+        }
+        for (int i = 0; i < commandes.size(); i++){
+            Commande cmd = commandes.get(i);
+            String s = "";
+            for (Plat plat : cmd.getPanier().getLignes().keySet()){
+                s += String.format("%s x%d, ", plat.getNom(), cmd.getPanier().getLignes().get(plat));
+            }
+            System.out.printf("%d- Commande #%d | %s| Etat : %s%n", i + 1, cmd.getId(), s, cmd.getEtat());
+        }
+    }
 
     void menuClient(){
         IO.println("""
@@ -49,6 +63,7 @@ public class MenuConsole {
                 3- Accepter une commandes
                 4- Marquer une commande prête
                 5- Ajouteur un plat
+                6- Supprimer plat
                 0- Quitter
                 """);
         IO.print(":");
@@ -95,20 +110,7 @@ public class MenuConsole {
         return resultat;
     }
 
-    void listCommande(List<Commande> commandes){
-        if (commandes.isEmpty()){
-            IO.println("Aucune commande");
-            return;
-        }
-        for (int i = 0; i < commandes.size(); i++){
-            Commande cmd = commandes.get(i);
-            String s = "";
-            for (Plat plat : cmd.getPanier().getLignes().keySet()){
-                s += String.format("%s x%d, ", plat.getNom(), cmd.getPanier().getLignes().get(plat));
-            }
-            System.out.printf("%d- Commande #%d | %s| Etat : %s%n", i + 1, cmd.getId(), s, cmd.getEtat());
-        }
-    }
+    
 
     public void sessionClient(Client client, PlateformeWasla app){
         int choix;
@@ -168,6 +170,7 @@ public class MenuConsole {
     public void sessionRestaurant(Restaurant restaurant, PlateformeWasla app){
         IO.println(restaurant.getOwner().toString());
         List<Commande> commandes = commandesDe(restaurant, app);
+        List<Plat> plats = restaurant.getMenu();
         int choix;
         do {
             menuRestaurant();
@@ -175,7 +178,6 @@ public class MenuConsole {
             try {
                 switch (choix) {
                     case 1:
-                        List<Plat> plats = restaurant.getMenu();
                         for (int i = 1; i <= plats.size(); i++) {
                             System.out.println(i + "- " + plats.get(i - 1).toString());
                         }
@@ -208,6 +210,14 @@ public class MenuConsole {
                             System.out.println("Plat ajouté");
                         }
                         break;
+                   /*  case 6: Problem due to CollectionsUnmodifiableList
+                        for (int i = 1; i <= plats.size(); i++) {
+                            System.out.println(i + "- " + plats.get(i - 1).toString());
+                        }
+                        int platAsupprimer = lireEntier(0, plats.size());
+                        plats.remove(platAsupprimer - 1);
+                    */
+
                 }
             }catch (WaslaException e){
                 IO.println("Erreur : " + e.getMessage());
@@ -288,7 +298,13 @@ public class MenuConsole {
         while (true){
             IO.print(question);
             String texte = sc.nextLine().trim();
-            if (!texte.isEmpty()) return texte;
+            if (texte.equals("0")) return "0";
+            try {
+            Integer.valueOf(texte);
+            System.out.println("Veuillez entrer un nom valide");
+        } catch (NumberFormatException e) {
+            if(!texte.isEmpty()){return texte;};
+        }
         }
     }
 
