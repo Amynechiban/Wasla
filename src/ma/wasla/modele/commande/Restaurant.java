@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 import ma.wasla.exceptions.PlatIntrouvableException;
 import ma.wasla.interfaces.Identifiable;
 import ma.wasla.interfaces.Localisable;
@@ -75,11 +76,11 @@ public class Restaurant implements  Localisable, Identifiable, Serializable {
     public void supprimerPlat(Plat p){
         menu.remove(p);
     }
-    @Override
+    
     public String getPassword(){
         return this.password;
     }
-    @Override
+   
     public void setPassword(String password){
         this.password = password;
     }

@@ -18,6 +18,7 @@ public class Commande implements Identifiable, Serializable {
     private StrategieTarification tarif;
     private Livreur livreur = null;
     private EtatCommande etat = EtatCommande.CREE;
+    
 
 
 
