@@ -3,8 +3,6 @@ package ma.wasla;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Scanner;
-
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.commande.Restaurant;
@@ -15,8 +13,8 @@ import ma.wasla.modele.vehicules.Scooter;
 import ma.wasla.modele.vehicules.Velo;
 import ma.wasla.modele.vehicules.Voiture;
 import ma.wasla.service.PlateformeWasla;
-import ma.wasla.ui.MenuConsole;
 import ma.wasla.ui.Identification;
+import ma.wasla.ui.MenuConsole;
 
 public class Main {
 
@@ -47,11 +45,11 @@ public class Main {
                 3- Livreur
                 0- Quitter
                 """);
-                    IO.println(':');
+                    IO.print(':');
                     int role = MenuConsole.lireEntier(0,3);
                     if (role == 0) break;
                     String username = MenuConsole.lireTexte("Nom d'utilisateur : ");
-                    String password = "";//MenuConsole.lireTexte("Entrer votre mot de passe : ");
+                    String password = ""; //MenuConsole.lireTexte("Entrer votre mot de passe : ");
                     switch (role){
                         case 1:
                             Client client = app.trouverClient(username, password);
@@ -78,7 +76,7 @@ public class Main {
                 3- Livreur
                 0- Quitter
                 """);
-                    IO.println(':');
+                    IO.print(':');
                     int RoleSignup = MenuConsole.lireEntier(0,3);
                     switch (RoleSignup){
                         case 0:break;

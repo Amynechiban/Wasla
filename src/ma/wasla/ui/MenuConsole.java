@@ -1,7 +1,6 @@
 package ma.wasla.ui;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Scanner;
 import ma.wasla.exceptions.WaslaException;
@@ -303,7 +302,7 @@ public class MenuConsole {
             Integer.valueOf(texte);
             System.out.println("Veuillez entrer un nom valide");
         } catch (NumberFormatException e) {
-            if(!texte.isEmpty()){return texte;};
+            if(!texte.isEmpty()){return texte;}
         }
         }
     }
