@@ -14,7 +14,6 @@ import ma.wasla.modele.utilisateurs.Restaurateur;
 public class Restaurant implements  Localisable, Identifiable, Serializable {
     private List<Plat> menu = new ArrayList<>();
     private int id;
-    private String password ="" ;
     private Position position;
     private String nom;
     private Restaurateur owner;
@@ -38,10 +37,6 @@ public class Restaurant implements  Localisable, Identifiable, Serializable {
         compteur++;
         this.position = position;
         this.nom = nom;
-    }
-    public Restaurant(Position position, Restaurateur owner, String nom, String password){
-        this(position, owner, nom);
-        this.setPassword(password);
     }
 
     // apres le chargement du fichier : id = compteur puis compteur++, donc le prochain id est le plus grand + 1
@@ -77,11 +72,5 @@ public class Restaurant implements  Localisable, Identifiable, Serializable {
         menu.remove(p);
     }
     
-    public String getPassword(){
-        return this.password;
-    }
-   
-    public void setPassword(String password){
-        this.password = password;
-    }
+
 }

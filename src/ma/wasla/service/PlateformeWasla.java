@@ -80,7 +80,7 @@ public class PlateformeWasla implements Serializable {
     }
     public Restaurant trouverRestaurant(String username, String password){
         for (Restaurant restaurant : restaurants){
-            if (username.equals(restaurant.getOwner().getUsername()) && password.equals(restaurant.getPassword())) return restaurant;
+            if (username.equals(restaurant.getOwner().getUsername()) && password.equals(restaurant.getOwner().getPassword())) return restaurant;
         }
         return null;
     }

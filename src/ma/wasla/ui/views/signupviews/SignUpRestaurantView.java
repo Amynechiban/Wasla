@@ -16,6 +16,7 @@ import javafx.scene.text.FontWeight;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Restaurateur;
+import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.App;
 
 public class SignUpRestaurantView {
@@ -31,8 +32,11 @@ public class SignUpRestaurantView {
     private PasswordField confirmPasswordField;
     private Label messageLabel;
 
-    public SignUpRestaurantView(App app) {
+    PlateformeWasla platform;
+
+    public SignUpRestaurantView(App app, PlateformeWasla platform) {
         this.app = app;
+        this.platform = platform;
     }
 
     public Scene getSignupRestaurantScene() {
@@ -140,6 +144,10 @@ public class SignUpRestaurantView {
             messageLabel.setText("Veuillez remplir tous les champs.");
             return;
         }
+        if (platform.usernameExiste(ownerUsername)) {
+            messageLabel.setText("Ce username existe déjà.");
+            return;
+        }
 
         if (!password.equals(confirmPassword)) {
             messageLabel.setText("Les mots de passe ne correspondent pas.");
@@ -152,14 +160,14 @@ public class SignUpRestaurantView {
 
             Position position = new Position(x, y);
             Restaurateur owner = new Restaurateur(ownerNom, ownerUsername, password);
-            Restaurant newRestaurant = new Restaurant(position, owner, restaurantNom, password);
+            Restaurant newRestaurant = new Restaurant(position, owner, restaurantNom);
 
-            // TODO : enregistrer newRestaurant (et owner si nécessaire) dans votre App / service / base de données, ex. :
-            // app.registerRestaurant(newRestaurant);
+            platform.ajouter(newRestaurant);
+            App.write(platform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte restaurant créé avec succès !");
-            // app.showLoginRestaurantScene();
+            app.showLoginRestaurantScene();
 
         } catch (NumberFormatException ex) {
             messageLabel.setText("La position (X, Y) doit contenir des nombres valides.");

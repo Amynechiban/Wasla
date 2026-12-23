@@ -25,7 +25,7 @@ import ma.wasla.ui.MenuConsole;
 public class Main {
 
     public static void main(String[] args) {
-       // write(donneesDemo());
+       write(donneesDemo());
 
 
         PlateformeWasla app = read();

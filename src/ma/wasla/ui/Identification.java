@@ -55,7 +55,7 @@ public class Identification {
         String username = lireUsername();
         Restaurateur restaurateur = new Restaurateur(nomRestaurateur, username, password);
         Position position = lirePosition();
-        Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant, password);
+        Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant);
         app.ajouter(restaurant);
         return restaurant;
     }

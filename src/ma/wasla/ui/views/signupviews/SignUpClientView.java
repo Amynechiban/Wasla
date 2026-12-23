@@ -14,7 +14,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import ma.wasla.modele.Position;
+import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.utilisateurs.Client;
+import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.App;
 
 public class SignUpClientView {
@@ -28,9 +30,11 @@ public class SignUpClientView {
     private PasswordField passwordField;
     private PasswordField confirmPasswordField;
     private Label messageLabel;
+    PlateformeWasla plateform;
 
-    public SignUpClientView(App app) {
+    public SignUpClientView(App app, PlateformeWasla plateform) {
         this.app = app;
+        this.plateform = plateform;
     }
 
     public Scene getSignupClientScene() {
@@ -118,6 +122,10 @@ public class SignUpClientView {
             messageLabel.setText("Veuillez remplir tous les champs.");
             return;
         }
+        if (plateform.usernameExiste(username)) {
+            messageLabel.setText("Ce username existe déjà.");
+            return;
+        }
 
         if (!password.equals(confirmPassword)) {
             messageLabel.setText("Les mots de passe ne correspondent pas.");
@@ -128,16 +136,14 @@ public class SignUpClientView {
             double x = Double.parseDouble(xText);
             double y = Double.parseDouble(yText);
 
-            // Adjust if Position takes ints, lat/lon, or an enum/string
             Position position = new Position(x, y);
             Client newClient = new Client(nom, username, position, password);
-
-            // TODO: store newClient in your App / service / database, e.g.:
-            // app.registerClient(newClient);
+            plateform.ajouter(newClient);
+            App.write(plateform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte créé avec succès !");
-            // app.showLoginClientScene();
+            app.showLoginClientScene();
 
         } catch (NumberFormatException ex) {
             messageLabel.setText("La position (X, Y) doit contenir des nombres valides.");

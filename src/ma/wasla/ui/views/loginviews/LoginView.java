@@ -12,20 +12,30 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import ma.wasla.modele.commande.Restaurant;
+import ma.wasla.modele.utilisateurs.Client;
+import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.ui.App;
+
+import ma.wasla.service.PlateformeWasla;
+import ma.wasla.ui.MenuConsole;
 
 public class LoginView {
     private final App app;
     private TextField userNameField;
     private PasswordField passwordField;
-
-    public LoginView(App app) {
+    private String role;
+    PlateformeWasla plateforme;
+    public LoginView(App app, String role, PlateformeWasla plateforme) {
         this.app = app;
+        this.role = role;
+        this.plateforme = plateforme;
+
 
     }
 
-    public Scene getLoginScene(String role) {
-        Label title = new Label(String.format("Connexion %s", role));
+    public Scene getLoginScene() {
+        Label title = new Label(String.format("Connexion %s", this.role));
         title.setFont(Font.font(null, FontWeight.BOLD, 22));
 
         userNameField = new TextField();
@@ -69,17 +79,53 @@ public class LoginView {
                 return;
             }
 
-            // TODO : appeler ta vraie méthode de connexion dans `plateforme` ou `Identification`
-            // Exemple (avec import ma.wasla.modele.utilisateurs.Client;) :
-            // Client client = plateforme.chercherClient(username, password);
-            // if (client != null) {
-            //     app.showClientDashboard(client);
-            // } else {
-            //     messageLabel.setStyle("-fx-text-fill: #c0392b;");
-            //     messageLabel.setText("Username ou mot de passe incorrect.");
-            //     passwordField.clear();
-            // }
-
+            switch (role){
+                case "Client":
+                    Client client = plateforme.trouverClient(username, password);
+                    if (client == null){
+                        messageLabel.setStyle("-fx-text-fill: #c0392b;");
+                        messageLabel.setText("Utilisateur ou mot de passe incorrect");
+                        return;
+                    }
+                    else {
+                        app.getStage().close();
+                        new Thread(() -> {
+                            new MenuConsole().sessionClient(client, plateforme);
+                            app.write(plateforme);
+                        }).start();
+                        return;
+                    }
+                case "Restaurant":
+                    Restaurant restaurant = plateforme.trouverRestaurant(username, password);
+                    if (restaurant == null){
+                        messageLabel.setStyle("-fx-text-fill: #c0392b;");
+                        messageLabel.setText("Utilisateur ou mot de passe incorrect");
+                        return;
+                    }
+                    else {
+                        app.getStage().close();
+                        new Thread(() -> {
+                            new MenuConsole().sessionRestaurant(restaurant, plateforme);
+                            app.write(plateforme);
+                        }).start();
+                        return;
+                    }
+                case "Livreur":
+                    Livreur livreur = plateforme.trouverLivreur(username, password);
+                    if (livreur == null){
+                        messageLabel.setStyle("-fx-text-fill: #c0392b;");
+                        messageLabel.setText("Utilisateur ou mot de passe incorrect");
+                        return;
+                    }
+                    else {
+                        app.getStage().close();
+                        new Thread(() -> {
+                            new MenuConsole().sessionLivreur(livreur, plateforme);
+                            app.write(plateforme);
+                        }).start();
+                        return;
+                    }
+            }
             messageLabel.setStyle("-fx-text-fill: #27ae60;");
             messageLabel.setText("Connexion envoyée pour : " + username);
         });

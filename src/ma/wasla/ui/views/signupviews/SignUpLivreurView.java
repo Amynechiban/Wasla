@@ -20,6 +20,7 @@ import ma.wasla.modele.vehicules.Scooter;
 import ma.wasla.modele.vehicules.Vehicule;
 import ma.wasla.modele.vehicules.Velo;
 import ma.wasla.modele.vehicules.Voiture;
+import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.App;
 
 public class SignUpLivreurView {
@@ -35,8 +36,11 @@ public class SignUpLivreurView {
     private PasswordField confirmPasswordField;
     private Label messageLabel;
 
-    public SignUpLivreurView(App app) {
+    PlateformeWasla plateform;
+
+    public SignUpLivreurView(App app, PlateformeWasla plateform) {
         this.app = app;
+        this.plateform = plateform;
     }
 
     public Scene getSignupLivreurScene() {
@@ -134,6 +138,10 @@ public class SignUpLivreurView {
             messageLabel.setText("Veuillez remplir tous les champs.");
             return;
         }
+        if (plateform.usernameExiste(username)) {
+            messageLabel.setText("Ce username existe déjà.");
+            return;
+        }
 
         if (!password.equals(confirmPassword)) {
             messageLabel.setText("Les mots de passe ne correspondent pas.");
@@ -148,12 +156,12 @@ public class SignUpLivreurView {
             Position position = new Position(x, y);
             Livreur newLivreur = new Livreur(nom, username, vehicule, position, password);
 
-            // TODO : enregistrer newLivreur dans votre App / service / base de données, ex. :
-            // app.registerLivreur(newLivreur);
+            plateform.ajouter(newLivreur);
+            App.write(plateform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte livreur créé avec succès !");
-            // app.showLoginLivreurScene();
+            app.showLoginLivreurScene();
 
         } catch (NumberFormatException ex) {
             messageLabel.setText("La position (X, Y) doit contenir des nombres valides.");
