@@ -13,16 +13,12 @@ public class Livreur extends Utilisateur implements Localisable {
     private double gains = 0;
 
 
-    public Livreur(String nom, String username, Vehicule v, Position p){
-        super(nom, username);
+    public Livreur(String nom, String username, Vehicule v, Position p, String password){
+        super(nom, username, password);
         this.vehicule = v;
         this.position = p;
     }
 
-    public Livreur(String nom, String username, Vehicule v, Position p, String password){
-        this(nom, username, v, p);
-        this.setPassword(password);
-    }
     @Override
     public String getRole(){
         return "Livreur";

@@ -25,7 +25,7 @@ import ma.wasla.ui.MenuConsole;
 public class Main {
 
     public static void main(String[] args) {
-        //write(donneesDemo());
+       // write(donneesDemo());
 
 
         PlateformeWasla app = read();
@@ -55,7 +55,7 @@ public class Main {
                     int role = MenuConsole.lireEntier(0,3);
                     if (role == 0) break;
                     String username = MenuConsole.lireTexte("Nom d'utilisateur : ");
-                    String password = ""; //MenuConsole.lireTexte("Entrer votre mot de passe : ");
+                    String password = MenuConsole.lireTexte("Entrer votre mot de passe : ");
                     switch (role){
                         case 1:
                             Client client = app.trouverClient(username, password);
@@ -87,13 +87,16 @@ public class Main {
                     switch (RoleSignup){
                         case 0:break;
                         case 1:
-                            identification.creerClient();
+                            Client client = identification.creerClient();
+                            new MenuConsole().sessionClient(client, app);
                             break;
                         case 2:
-                            identification.creerRestaurant();
+                            Restaurant restaurant = identification.creerRestaurant();
+                            new MenuConsole().sessionRestaurant(restaurant, app);
                             break;
                         case 3:
-                            identification.creerLivreur();
+                            Livreur livreur = identification.creerLivreur();
+                            new MenuConsole().sessionLivreur(livreur, app);
                             break;
                     }
 
@@ -102,7 +105,7 @@ public class Main {
         }while(choix != 0);
 
         write(app);
-        
+
     }
 
     static PlateformeWasla read() {
@@ -127,8 +130,8 @@ public class Main {
     }
 
     static PlateformeWasla donneesDemo() {
-        Restaurateur hassan = new Restaurateur("Hassan", "hassan");
-        Restaurateur leila = new Restaurateur("Leila", "leila");
+        Restaurateur hassan = new Restaurateur("Hassan", "hassan", "hassan123");
+        Restaurateur leila = new Restaurateur("Leila", "leila", "leila123");
         Restaurant darTajine = new Restaurant(new Position(2, 3), hassan, "Dar Tajine");
         Restaurant pizzaMedina = new Restaurant(new Position(8, 1), leila, "Pizza Medina");
 
@@ -139,18 +142,17 @@ public class Main {
         pizzaMedina.ajouterPlat(new Plat(70, "Pizza 4 fromages", 0.9, pizzaMedina));
 
         List<Client> clients = new ArrayList<>();
-        clients.add(new Client("Amine", "amine", new Position(0, 0)));
-        clients.add(new Client("Sara", "sara", new Position(5, 5)));
+        clients.add(new Client("Amine", "amine", new Position(0, 0), "amine123"));
+        clients.add(new Client("Sara", "sara", new Position(5, 5), "sara123"));
 
         List<Restaurant> restaurants = new ArrayList<>();
         restaurants.add(darTajine);
         restaurants.add(pizzaMedina);
 
         List<Livreur> livreurs = new ArrayList<>();
-        livreurs.add(new Livreur("Youssef", "youssef", new Velo(), new Position(1, 1)));
-        livreurs.add(new Livreur("Karim", "karim", new Scooter(), new Position(4, 2)));
-        livreurs.add(new Livreur("Omar", "omar", new Voiture(), new Position(6, 6)));
-
+        livreurs.add(new Livreur("Youssef", "youssef", new Velo(), new Position(1, 1), "youssef123"));
+        livreurs.add(new Livreur("Karim", "karim", new Scooter(), new Position(4, 2), "karim123"));
+        livreurs.add(new Livreur("Omar", "omar", new Voiture(), new Position(6, 6), "omar123"));
         return new PlateformeWasla(clients, restaurants, livreurs);
     }
 }

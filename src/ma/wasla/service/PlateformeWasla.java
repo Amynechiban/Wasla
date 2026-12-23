@@ -84,8 +84,17 @@ public class PlateformeWasla implements Serializable {
         }
         return null;
     }
-    public boolean usernameExiste(String username, String password){
-        return trouverClient(username, password) != null || trouverLivreur(username, password) != null || trouverRestaurant(username, password) != null ;
+    public boolean usernameExiste(String username){
+        for (Client client : clients){
+            if (username.equals(client.getUsername())) return true;
+        }
+        for (Livreur livreur : livreurs){
+            if (username.equals(livreur.getUsername())) return true;
+        }
+        for (Restaurant restaurant : restaurants){
+            if (username.equals(restaurant.getOwner().getUsername())) return true;
+        }
+        return false;
     }
 
     public void reprendreCompteurs(){

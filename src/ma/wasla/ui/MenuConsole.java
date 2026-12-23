@@ -209,13 +209,16 @@ public class MenuConsole {
                             System.out.println("Plat ajouté");
                         }
                         break;
-                   /*  case 6: Problem due to CollectionsUnmodifiableList
+                    case 6:
                         for (int i = 1; i <= plats.size(); i++) {
-                            System.out.println(i + "- " + plats.get(i - 1).toString());
+                            System.out.println(i + "- " + plats.get(i - 1));
                         }
+                        IO.println("0- Retour");
                         int platAsupprimer = lireEntier(0, plats.size());
-                        plats.remove(platAsupprimer - 1);
-                    */
+                        if (platAsupprimer == 0) break;
+                        restaurant.supprimerPlat(plats.get(platAsupprimer - 1));
+                        IO.println("Plat supprime");
+                        break;
 
                 }
             }catch (WaslaException e){
@@ -297,13 +300,18 @@ public class MenuConsole {
         while (true){
             IO.print(question);
             String texte = sc.nextLine().trim();
-            if (texte.equals("0")) return "0";
-            try {
-            Integer.valueOf(texte);
-            System.out.println("Veuillez entrer un nom valide");
-        } catch (NumberFormatException e) {
-            if(!texte.isEmpty()){return texte;}
+            if (!texte.isEmpty()) return texte;
         }
+    }
+    public static String lireNom(String question){
+        while (true){
+            String nom = lireTexte(question);
+            try {
+                Double.parseDouble(nom);
+                IO.println("Veuillez entrer un nom valide");
+            } catch (NumberFormatException e){
+                return nom;
+            }
         }
     }
 

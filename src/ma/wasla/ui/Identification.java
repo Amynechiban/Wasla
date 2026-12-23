@@ -21,7 +21,7 @@ public class Identification {
     private String lireUsername(){
         while (true){
             String username = MenuConsole.lireTexte("Entrez votre nom d'utilisateur : ");
-            if (!app.usernameExiste(username,"")) return username;
+            if (!app.usernameExiste(username)) return username;
             IO.println("Ce nom d'utilisateur existe deja");
         }
     }
@@ -39,26 +39,28 @@ public class Identification {
         double y = MenuConsole.lireDouble("Coordonnee Y : ");
         return new Position(x, y);
     }
-    public  void creerClient(){
-        String nomClient = MenuConsole.lireTexte("Entrez votre nom : ");
+    public  Client creerClient(){
+        String nomClient = MenuConsole.lireNom("Entrez votre nom : ");
         String username = lireUsername();
         String password = lirePassword();
         Position position = lirePosition();
         Client client = new Client(nomClient, username, position, password);
         app.ajouter(client);
+        return client;
     }
-    public void creerRestaurant(){
-        String nomRestaurant = MenuConsole.lireTexte("Entrer le nom de restaurant: ");
-        String nomRestaurateur = MenuConsole.lireTexte("Entrer le nom du restaurateur: ");
+    public Restaurant creerRestaurant(){
+        String nomRestaurant = MenuConsole.lireNom("Entrer le nom de restaurant: ");
+        String nomRestaurateur = MenuConsole.lireNom("Entrer le nom du restaurateur: ");
         String password = lirePassword();
         String username = lireUsername();
-        Restaurateur restaurateur = new Restaurateur(nomRestaurateur, username);
+        Restaurateur restaurateur = new Restaurateur(nomRestaurateur, username, password);
         Position position = lirePosition();
         Restaurant restaurant = new Restaurant(position, restaurateur, nomRestaurant, password);
         app.ajouter(restaurant);
+        return restaurant;
     }
-    public void creerLivreur(){
-        String nomLivreur = MenuConsole.lireTexte("Entrez votre nom : ");
+    public Livreur creerLivreur(){
+        String nomLivreur = MenuConsole.lireNom("Entrez votre nom : ");
         String username = lireUsername();
         String password = lirePassword();
         Position position = lirePosition();
@@ -84,6 +86,8 @@ public class Identification {
         }
         Livreur livreur = new Livreur(nomLivreur, username,vehicule, position, password);
         app.ajouter(livreur);
+
+        return livreur;
     }
 
    

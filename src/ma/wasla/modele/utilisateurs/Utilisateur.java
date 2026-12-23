@@ -7,18 +7,19 @@ import ma.wasla.interfaces.Notifiable;
 
 public abstract class Utilisateur implements Identifiable, Notifiable, Serializable {
     private static final long serialVersionUID = 1L;
-    private String password="";
+    private String password;
     private static int counter;
     private int id;
     private String nom;
     private String username;
 
-    public Utilisateur(String nom, String username) throws DonneesInvalide {
+    public Utilisateur(String nom, String username, String password) throws DonneesInvalide {
         if (nom == null || username == null) throw new DonneesInvalide();
         else {
             this.id = ++counter;
             this.nom = nom;
             this.username = username;
+            this.password = password;
         }
 
     }
