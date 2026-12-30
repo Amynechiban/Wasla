@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import ma.wasla.demo.ReadnWrite;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Restaurateur;
@@ -163,7 +164,7 @@ public class SignUpRestaurantView {
             Restaurant newRestaurant = new Restaurant(position, owner, restaurantNom);
 
             platform.ajouter(newRestaurant);
-            App.write(platform);
+            ReadnWrite.write(platform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte restaurant créé avec succès !");

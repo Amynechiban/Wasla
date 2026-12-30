@@ -16,6 +16,7 @@ import ma.wasla.modele.commande.Restaurant;
 import ma.wasla.modele.utilisateurs.Client;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.ui.App;
+import ma.wasla.demo.ReadnWrite;
 
 import ma.wasla.service.PlateformeWasla;
 import ma.wasla.ui.MenuConsole;
@@ -91,7 +92,7 @@ public class LoginView {
                         app.getStage().close();
                         new Thread(() -> {
                             new MenuConsole().sessionClient(client, plateforme);
-                            app.write(plateforme);
+                            ReadnWrite.write(plateforme);
                         }).start();
                         return;
                     }
@@ -106,7 +107,7 @@ public class LoginView {
                         app.getStage().close();
                         new Thread(() -> {
                             new MenuConsole().sessionRestaurant(restaurant, plateforme);
-                            app.write(plateforme);
+                            ReadnWrite.write(plateforme);
                         }).start();
                         return;
                     }
@@ -121,7 +122,7 @@ public class LoginView {
                         app.getStage().close();
                         new Thread(() -> {
                             new MenuConsole().sessionLivreur(livreur, plateforme);
-                            app.write(plateforme);
+                            ReadnWrite.write(plateforme);
                         }).start();
                         return;
                     }

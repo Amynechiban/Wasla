@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import ma.wasla.demo.ReadnWrite;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.commande.Plat;
 import ma.wasla.modele.utilisateurs.Client;
@@ -139,7 +140,7 @@ public class SignUpClientView {
             Position position = new Position(x, y);
             Client newClient = new Client(nom, username, position, password);
             plateform.ajouter(newClient);
-            App.write(plateform);
+            ReadnWrite.write(plateform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte créé avec succès !");

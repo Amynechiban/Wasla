@@ -14,6 +14,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+import ma.wasla.demo.ReadnWrite;
 import ma.wasla.modele.Position;
 import ma.wasla.modele.utilisateurs.Livreur;
 import ma.wasla.modele.vehicules.Scooter;
@@ -157,7 +158,7 @@ public class SignUpLivreurView {
             Livreur newLivreur = new Livreur(nom, username, vehicule, position, password);
 
             plateform.ajouter(newLivreur);
-            App.write(plateform);
+            ReadnWrite.write(plateform);
 
             messageLabel.setTextFill(Color.GREEN);
             messageLabel.setText("Compte livreur créé avec succès !");
