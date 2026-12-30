@@ -2,10 +2,12 @@ package ma.wasla.service;
 
 
 import java.io.Serializable;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.function.Predicate;
 import ma.wasla.db.CompteDAO;
 import ma.wasla.exceptions.LivreurIndisponibleException;
 import ma.wasla.exceptions.TransitionEtatInvalideException;
@@ -25,6 +27,7 @@ public class PlateformeWasla implements Serializable {
     private List<Restaurant> restaurants;
     private List<Livreur> livreurs;
     private List<Commande> commandes;
+    private Deque<Commande> commandesPretes = new ArrayDeque<>();
     private StrategieTarification tarifActif = new TarifStandard();
 
     public PlateformeWasla(
@@ -63,6 +66,7 @@ public class PlateformeWasla implements Serializable {
 
     public void marquerPrete(Commande commande) throws TransitionEtatInvalideException{
         commande.marquerPrete();
+        commandesPretes.addLast(commande);
     }
 
     public void prendreCommande(Livreur livreur, Commande commande) throws LivreurIndisponibleException, TransitionEtatInvalideException{
@@ -70,37 +74,38 @@ public class PlateformeWasla implements Serializable {
             throw new LivreurIndisponibleException(String.valueOf(commande.getId()));
         }
         commande.demarrerLivraison(livreur);
+        commandesPretes.remove(commande);
     }
     public void setTarifActif(StrategieTarification s){
         this.tarifActif = s;
+    }
+    private <T> T chercher(List<T> liste, Predicate<T> condition){
+        for (T element: liste){
+            if (condition.test(element)){
+                return element;
+            }
+        }return null;
     }
 
     public Client trouverClient(String username, String password){
         if (!CompteDAO.verifierCompte(username,password,"Client")){
             return null;
         }
-        for (Client client : clients){
-            if (username.equals(client.getUsername())) return client;
-        }
-        return null;
+        return chercher(clients, c -> c.getUsername().equals(username));
     }
     public Livreur trouverLivreur(String username, String password){
         if (!CompteDAO.verifierCompte(username,password,"Livreur")){
             return null;
         }
-        for (Livreur livreur : livreurs){
-            if (username.equals(livreur.getUsername())) return livreur;
-        }
-        return null;
+        return chercher(livreurs, l -> l.getUsername().equals(username));
+
     }
     public Restaurant trouverRestaurant(String username, String password){
         if (!CompteDAO.verifierCompte(username,password,"Restaurateur")){
             return null;
         }
-        for (Restaurant restaurant : restaurants){
-            if (username.equals(restaurant.getOwner().getUsername())) return restaurant;
-        }
-        return null;
+        return chercher(restaurants, r -> r.getOwner().getUsername().equals(username));
+
     }
     public boolean usernameExiste(String username){
         return CompteDAO.usernameExiste(username);
@@ -138,6 +143,9 @@ public class PlateformeWasla implements Serializable {
     }
     public List<Commande> getCommandes(){
         return Collections.unmodifiableList(commandes);
+    }
+    public List<Commande> getCommandesPretes(){
+        return List.copyOf(commandesPretes);
     }
 
 }

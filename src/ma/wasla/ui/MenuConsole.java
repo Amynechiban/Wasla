@@ -197,7 +197,7 @@ public class MenuConsole {
                         IO.println("0- Retour");
                         int numCommandePret = lireEntier(0, commandes.size());
                         if (numCommandePret == 0) break;
-                        commandes.get(numCommandePret - 1).marquerPrete();
+                        app.marquerPrete(commandes.get(numCommandePret-1));
                         IO.println("Commande prete");
                         break;
                     case 5:
@@ -232,12 +232,7 @@ public class MenuConsole {
         int choix ;
         do {
             List<Commande> commandes = commandesDe(livreur, app);
-            List<Commande> commandesPretes = new ArrayList<>();
-            for (Commande cmd : app.getCommandes()){
-                if (cmd.getEtat() == EtatCommande.PRETE){
-                    commandesPretes.add(cmd);
-                }
-            }
+            List<Commande> commandesPretes = app.getCommandesPretes();
             Commande enCours = null;
             for (Commande cmd : commandes){
                 if (cmd.getEtat() == EtatCommande.EN_LIVRAISON){
