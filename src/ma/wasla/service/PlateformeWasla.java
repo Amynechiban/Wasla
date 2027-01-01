@@ -1,6 +1,8 @@
 package ma.wasla.service;
 
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -144,6 +146,12 @@ public class PlateformeWasla implements Serializable {
     public List<Commande> getCommandes(){
         return Collections.unmodifiableList(commandes);
     }
+    // un ancien wasla.saae n'a pas ce champ : il serait null apres le chargement
+    private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+        if (commandesPretes == null) commandesPretes = new ArrayDeque<>();
+    }
+
     public List<Commande> getCommandesPretes(){
         return List.copyOf(commandesPretes);
     }

@@ -78,6 +78,7 @@ public class Main {
                                 else new MenuConsole().sessionLivreur(livreur, app);
                                 break;
                         }
+                        write(app);
                         break;
                     case 2:
                         Identification identification = new Identification(app);
@@ -93,17 +94,21 @@ public class Main {
                             case 0:break;
                             case 1:
                                 Client client = identification.creerClient();
+                                write(app);
                                 new MenuConsole().sessionClient(client, app);
                                 break;
                             case 2:
                                 Restaurant restaurant = identification.creerRestaurant();
+                                write(app);
                                 new MenuConsole().sessionRestaurant(restaurant, app);
                                 break;
                             case 3:
                                 Livreur livreur = identification.creerLivreur();
+                                write(app);
                                 new MenuConsole().sessionLivreur(livreur, app);
                                 break;
                         }
+                        write(app);
 
                 }
 

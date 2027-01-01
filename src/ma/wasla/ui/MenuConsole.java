@@ -173,7 +173,7 @@ public class MenuConsole {
         int choix;
         do {
             menuRestaurant();
-            choix = lireEntier(0, 5);
+            choix = lireEntier(0, 6);
             try {
                 switch (choix) {
                     case 1:
